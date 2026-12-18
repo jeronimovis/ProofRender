@@ -155,6 +155,14 @@ li{margin-bottom:4px}
 .ba{width:100%;font-size:11px}
 .ba .row{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:baseline}
 .ba .row b{font-weight:400;font-size:9.5px;color:var(--a-dim);text-transform:uppercase;letter-spacing:.06em}
+.split{display:flex;gap:10px;width:100%;align-items:stretch}
+.split .sd{width:44%;flex:none;border-right:1px solid var(--a-line);padding-right:9px}
+.split .ed{flex:1;min-width:0}
+.sel{border:1px solid var(--a-line);padding:2px 6px;display:flex;justify-content:space-between;font-size:9.5px;margin-bottom:7px;color:var(--a-fg)}
+.srch{border:1px solid var(--a-line);padding:2px 6px;font-size:9.5px;margin-bottom:7px;color:var(--a-dim);display:flex;justify-content:space-between}
+.tg{color:var(--punct)}
+.hit{outline:1px solid var(--a-dim)}.hit.c{outline:2px solid var(--a-fg)}
+.caret{display:inline-block;width:1px;height:12px;background:var(--a-fg);vertical-align:middle}
 .label{position:absolute;font-size:9px;color:var(--ring);text-transform:uppercase;letter-spacing:.08em}
 
 /* tables */
@@ -185,15 +193,16 @@ footer a{color:var(--fg)}
 <header class="hero">
   <p class="kicker"><en>How to use it</en><es>Cómo se usa</es></p>
   <h1><en>Everything ProofRender does</en><es>Todo lo que hace ProofRender</es></h1>
-  <p class="dek"><en>ProofRender is a proofreading editor for writers. An AI of your choice suggests corrections, and you accept or ignore each one. On its own, ProofRender also shows repetitions, long sentences and overused words.</en><es>ProofRender es un editor para corregir textos, pensado para quien escribe. Una IA de tu elección sugiere correcciones, y vos aceptás o ignorás cada una. Por su cuenta, ProofRender también muestra repeticiones, oraciones largas y palabras sobreusadas.</es></p>
+  <p class="dek"><en>ProofRender is a proofreading editor for writers. An AI of your choice suggests corrections, and you accept or ignore each one. On its own, ProofRender also shows repetitions, long sentences and overused words, lets you rewrite a text from scratch with the old version beside you, and keeps references and earlier versions at hand.</en><es>ProofRender es un editor para corregir textos, pensado para quien escribe. Una IA de tu elección sugiere correcciones, y vos aceptás o ignorás cada una. Por su cuenta, ProofRender también muestra repeticiones, oraciones largas y palabras sobreusadas, te deja reescribir un texto desde cero con la versión vieja al lado, y tiene a mano referencias y versiones anteriores.</es></p>
   <ul class="toc">
     <li><a href="#start"><en>Getting started</en><es>Para empezar</es></a></li>
     <li><a href="#ai"><en>Corrections with an AI</en><es>Correcciones con IA</es></a></li>
     <li><a href="#marks"><en>Marks and the card</en><es>Marcas y tarjeta</es></a></li>
     <li><a href="#rules"><en>Built-in rules</en><es>Reglas incorporadas</es></a></li>
     <li><a href="#rep"><en>Repetitions</en><es>Repeticiones</es></a></li>
+    <li><a href="#rewrite"><en>Rewriting and side text</en><es>Reescritura y texto al lado</es></a></li>
     <li><a href="#tools"><en>Fiction toolbar</en><es>Barra para ficción</es></a></li>
-    <li><a href="#files"><en>Files</en><es>Archivos</es></a></li>
+    <li><a href="#files"><en>Files and versions</en><es>Archivos y versiones</es></a></li>
     <li><a href="#settings"><en>Settings</en><es>Ajustes</es></a></li>
     <li><a href="#keys"><en>Keyboard</en><es>Teclado</es></a></li>
     <li><a href="#trouble"><en>Problems</en><es>Problemas</es></a></li>
@@ -216,12 +225,12 @@ footer a{color:var(--fg)}
     </div>
     <div class="step">
       <div class="art"><div class="col" style="position:relative">
-        <div class="bar bt"><span class="ring">— « » …</span><span class="ring" style="outline-color:var(--style)"><en>copy for corrections · paste AI result</en><es>copiar · pegar</es></span></div>
+        <div class="bar bt"><span class="ring">— « » …</span><span class="ring" style="outline-color:var(--style)"><en>rewrite · side text · copy · paste · versions</en><es>reescribir · al lado · copiar · pegar · versiones</es></span></div>
         <div class="ln m"></div><div class="ln"></div><div class="ln s"></div>
         <div class="bar bot"><span class="ring" style="outline-color:var(--punct)">▭ ▭ ⚙ ◐ ?</span><span class="ring" style="outline-color:#78c896"><i style="color:var(--err)">■</i> <i style="color:var(--punct)">■</i> <i style="color:var(--style)">■</i> 318</span></div>
       </div></div>
       <h3><span class="n">2</span><en>The screen</en><es>La pantalla</es></h3>
-      <p><en>Top: fiction toolbar (left) and the AI buttons (right). Bottom: open, download, settings, theme, help (left); counters and word count (right).</en><es>Arriba: barra para ficción (izquierda) y botones de IA (derecha). Abajo: abrir, descargar, ajustes, tema, ayuda (izquierda); contadores y palabras (derecha).</es></p>
+      <p><en>Top: fiction toolbar (left); rewrite, side text, the AI buttons and versions (right). Bottom: open, download, settings, theme, help (left); counters and word count (right).</en><es>Arriba: barra para ficción (izquierda); reescribir, texto al lado, los botones de IA y versiones (derecha). Abajo: abrir, descargar, ajustes, tema, ayuda (izquierda); contadores y palabras (derecha).</es></p>
     </div>
     <div class="step">
       <div class="art"><div class="col" style="text-align:center">
@@ -254,7 +263,7 @@ footer a{color:var(--fg)}
         </div>
       </div></div>
       <h3><span class="n">1</span><en>Copy for corrections, pick an AI</en><es>Copiar para corregir, elegí una IA</es></h3>
-      <p><en>It copies the instructions plus your whole text and opens a menu of AI chats: Claude, Gemini, ChatGPT, DeepSeek, Copilot, Grok. Click one to open it in a new tab. ProofRender also keeps this version as the <b>original</b>.</en><es>Copia las instrucciones junto con todo tu texto y abre un menú de chats de IA: Claude, Gemini, ChatGPT, DeepSeek, Copilot, Grok. Hacé clic en uno para abrirlo en una pestaña nueva. ProofRender además guarda esta versión como <b>original</b>.</es></p>
+      <p><en>It copies the instructions plus your whole text and opens a menu of AI chats: Claude, Gemini, ChatGPT, DeepSeek, Copilot, Grok. Click one to open it in a new tab. ProofRender also keeps this version as the <b>original</b>; the previous original goes to <b>versions</b>.</en><es>Copia las instrucciones junto con todo tu texto y abre un menú de chats de IA: Claude, Gemini, ChatGPT, DeepSeek, Copilot, Grok. Hacé clic en uno para abrirlo en una pestaña nueva. ProofRender además guarda esta versión como <b>original</b>; el original anterior pasa a <b>versiones</b>.</es></p>
     </div>
     <div class="step">
       <div class="art"><div class="chat">
@@ -399,7 +408,7 @@ footer a{color:var(--fg)}
 <!-- ============ RULES ============ -->
 <section id="rules">
   <h2><en>Built-in rules</en><es>Reglas incorporadas</es> <small><en>instant, no AI</en><es>al instante, sin IA</es></small></h2>
-  <p class="lead"><en>They open the same card, marked <i>rule</i>. When an AI suggestion covers the same words, the AI one wins. Lists (several lines in a row starting with “- ”) are not flagged as dialogue.</en><es>Abren la misma tarjeta, marcada <i>regla</i>. Cuando una sugerencia de la IA cubre las mismas palabras, gana la de la IA. Las listas (varias líneas seguidas que empiezan con «- ») no se marcan como diálogo.</es></p>
+  <p class="lead"><en>They open the same card, marked <i>rule</i>. When an AI suggestion covers the same words, the AI one wins. Lists (several lines in a row starting with “- ”) are not flagged as dialogue. Which rules apply depends on the language of your text, detected on its own (see Settings).</en><es>Abren la misma tarjeta, marcada <i>regla</i>. Cuando una sugerencia de la IA cubre las mismas palabras, gana la de la IA. Las listas (varias líneas seguidas que empiezan con «- ») no se marcan como diálogo. Qué reglas se aplican depende del idioma de tu texto, que se detecta solo (ver Ajustes).</es></p>
   <table>
     <tr><th><en>Rule</en><es>Regla</es></th><th><en>Example</en><es>Ejemplo</es></th><th><en>Language</en><es>Idioma</es></th></tr>
     <tr><td><en>Double space</en><es>Espacio doble</es></td><td><code>y··volví</code> → <code>y·volví</code></td><td><en>both</en><es>ambos</es></td></tr>
@@ -473,6 +482,94 @@ footer a{color:var(--fg)}
   </div>
 </section>
 
+<!-- ============ REWRITE ============ -->
+<section id="rewrite">
+  <h2><en>Rewriting and side text</en><es>Reescritura y texto al lado</es> <small><en>a blank page with the old text beside it</en><es>una página en blanco con el texto viejo al lado</es></small></h2>
+  <p class="lead"><en>When changing words and sentences is no longer enough, start again from scratch. Your text moves to a panel on the left, where you can read it while you write. The same panel shows references: any text you want at hand while you write, for information or for a style you want to follow.</en><es>Cuando cambiar palabras y oraciones ya no alcanza, empezá de cero. Tu texto pasa a un panel a la izquierda, donde lo podés leer mientras escribís. El mismo panel muestra referencias: cualquier texto que quieras tener a mano mientras escribís, por la información o por un estilo que querés seguir.</es></p>
+  <div class="steps">
+    <div class="step">
+      <div class="art"><div class="modal">
+        <div class="hd"><en>Rewrite mode</en><es>Modo reescritura</es></div>
+        <div class="bd"><en>Your current text moves to the side as a read-only text, and you start on a blank page.</en><es>Tu texto actual pasa al costado, como texto de solo lectura, y empezás en una página en blanco.</es></div>
+        <div class="ft"><span class="btn"><en>Cancel</en><es>Cancelar</es></span><span class="btn pri ring cur"><en>Start rewrite</en><es>Empezar a reescribir</es></span></div>
+      </div></div>
+      <h3><span class="n">1</span><en>Start a rewrite</en><es>Empezá a reescribir</es></h3>
+      <p><en>Click <b>rewrite</b>, top right. A window explains what happens; click <b>Start rewrite</b>. Your text is also saved in versions, so nothing is lost.</en><es>Hacé clic en <b>reescribir</b>, arriba a la derecha. Una ventana explica qué pasa; hacé clic en <b>Empezar a reescribir</b>. Tu texto también se guarda en versiones, así que no se pierde nada.</es></p>
+    </div>
+    <div class="step">
+      <div class="art" style="padding-bottom:38px"><div class="split">
+        <div class="sd"><div class="sel"><span><en>Before rewrite</en><es>Antes de reescribir</es></span><span>▾</span></div>Lo de abrir las ventanas fue idea mía. Para distraer. Quique quería seguir…</div>
+        <div class="ed">Para distraer, abrimos las ventanas<span class="caret"></span></div>
+      </div>
+      <div class="bar" style="position:absolute;bottom:10px;left:16px"><span class="tg ring"><en>● rewriting</en><es>● reescribiendo</es></span></div></div>
+      <h3><span class="n">2</span><en>Write on the blank page</en><es>Escribí en la página en blanco</es></h3>
+      <p><en>The old text stays on the left with its own scroll. The yellow <b>● rewriting</b> at the bottom reminds you the mode is on. Everything else works as usual: marks, AI corrections, the map.</en><es>El texto viejo queda a la izquierda, con su propio desplazamiento. El <b>● reescribiendo</b> amarillo de abajo te recuerda que el modo está activo. Todo lo demás funciona como siempre: marcas, correcciones de IA, el mapa.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="modal" style="max-width:280px">
+        <div class="hd"><en>Finish rewrite</en><es>Terminar la reescritura</es></div>
+        <div class="bd"><en>Which text do you want to keep working on?</en><es>¿Con qué texto querés seguir trabajando?</es></div>
+        <div class="ft" style="flex-wrap:wrap"><span class="btn"><en>Keep rewriting</en><es>Seguir</es></span><span class="btn"><en>Old text</en><es>Texto anterior</es></span><span class="btn pri ring cur"><en>New text</en><es>Texto nuevo</es></span></div>
+      </div></div>
+      <h3><span class="n">3</span><en>Finish</en><es>Terminá</es></h3>
+      <p><en>Click <b>finish rewrite</b> or the yellow tag. Keep the new text, go back to the old one, or keep rewriting. The text you leave behind is saved in versions. If you haven't written anything yet, it simply goes back.</en><es>Hacé clic en <b>terminar reescritura</b> o en la etiqueta amarilla. Quedate con el texto nuevo, volvé al anterior o seguí reescribiendo. El texto que dejás queda guardado en versiones. Si todavía no escribiste nada, simplemente vuelve.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col"><div class="pop" style="min-width:0">
+        <div class="it ring"><span><en>Before rewrite</en><es>Antes de reescribir</es></span><small>✓</small></div>
+        <div class="it"><span>Casciari · Mi tía Paloma</span></div>
+        <div class="it"><span><en>Notes: police cars</en><es>Notas: patrulleros</es></span></div>
+        <div class="it"><span>Original</span></div>
+        <hr><div class="it lab"><span><en>+ Add reference…</en><es>+ Agregar referencia…</es></span></div>
+      </div></div></div>
+      <h3><span class="n">4</span><en>The side text</en><es>El texto al lado</es></h3>
+      <p><en><b>side text</b>, top right, opens and closes the panel. The list at its top switches between the text before the rewrite, your references, the original and any version you open from versions. The panel only shows: you can't edit there.</en><es><b>texto al lado</b>, arriba a la derecha, abre y cierra el panel. La lista de arriba cambia entre el texto antes de reescribir, tus referencias, el original y cualquier versión que abras desde versiones. El panel solo muestra: ahí no se edita.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="modal">
+        <div class="hd"><en>Add reference</en><es>Agregar referencia</es></div>
+        <div class="bd"><div class="code" style="margin-bottom:5px"><en>Name (optional)</en><es>Nombre (opcional)</es></div><div class="code"><en>Paste a text here…</en><es>Pegá un texto acá…</es></div></div>
+        <div class="ft"><span class="btn" style="margin-right:auto"><en>Open file…</en><es>Abrir archivo…</es></span><span class="btn pri ring cur"><en>Add</en><es>Agregar</es></span></div>
+      </div></div>
+      <h3><span class="n">5</span><en>References</en><es>Referencias</es></h3>
+      <p><en><b>+</b> in the panel adds one: paste a text, open a .txt or .md, or drag the file onto the window. <b>−</b> removes the one on screen. You can have as many as you want.</en><es><b>+</b> en el panel agrega una: pegá un texto, abrí un .txt o .md, o arrastrá el archivo a la ventana. <b>−</b> quita la que está en pantalla. Podés tener todas las que quieras.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col">
+        <div class="srch"><span>patrullero</span><span>1 / 3</span></div>
+        <p style="margin:0">… las luces de un <span class="hit c">patrullero</span>. Lo de seguir caminando … pero el <span class="hit">patrullero</span> nos pasó …</p>
+      </div></div>
+      <h3><span class="n">6</span><en>Search</en><es>Buscar</es></h3>
+      <p><en>Type in the search box at the top of the panel. <kbd>Enter</kbd> goes to the next match, <kbd>Shift</kbd>+<kbd>Enter</kbd> to the previous one. Select a word in your text before opening the panel and it is searched for you.</en><es>Escribí en el buscador de arriba del panel. <kbd>Enter</kbd> va a la siguiente coincidencia, <kbd>Shift</kbd>+<kbd>Enter</kbd> a la anterior. Si seleccionás una palabra en tu texto antes de abrir el panel, se busca sola.</es></p>
+    </div>
+    <div class="step wide">
+      <div class="art"><div class="map">
+        <div class="txt split">
+          <div class="sd"><span class="rp3 fr2 cur" style="position:relative">Quique</span> quería seguir… idea de <span class="rp3 fr">Quique</span>. <span class="rp3 fr">Quique</span> quiso hacer chistes…</div>
+          <div class="ed">Para distraer, <span class="rp3">Quique</span> abrió las ventanas…</div>
+        </div>
+        <div class="panel">
+          <b>quique</b> <span style="float:right">×</span><br>
+          <span style="color:var(--a-dim)"><en>Rewrite ×2 (0 close)</en><es>Reescritura ×2 (0 cerca)</es></span><br>
+          <span style="color:var(--a-fg)"><b style="font-size:9.5px"><en>Before rewrite ×6 (4 close)</en><es>Antes de reescribir ×6 (4 cerca)</es></b></span><br>
+          <span class="btn" style="padding:0 5px">↑</span> <span class="btn" style="padding:0 5px">↓</span> 1 / 6
+        </div>
+      </div></div>
+      <h3><span class="n">7</span><en>Repetitions in both texts</en><es>Repeticiones en los dos textos</es></h3>
+      <p><en>The side text gets the same repetition colours, overused words and long sentences as yours. Click a word there and the map follows that text; click in yours and it comes back. With the panel open, the map counts both texts, so you can see how often a name came up before and how often it comes up now. The text you're in is in bold.</en><es>El texto al lado tiene los mismos colores de repetición, palabras sobreusadas y oraciones largas que el tuyo. Hacé clic en una palabra ahí y el mapa pasa a ese texto; hacé clic en el tuyo y vuelve. Con el panel abierto, el mapa cuenta en los dos textos, así ves cuántas veces aparecía un nombre antes y cuántas aparece ahora. El texto en el que estás va en negrita.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col" style="max-width:150px;border:1px solid var(--a-line);padding:8px">
+        <div class="sel"><span>Casciari</span><span>× </span></div>
+        <div class="ln m"></div><div class="ln"></div><div class="ln s"></div><div class="ln m"></div><div class="ln xs"></div>
+      </div></div>
+      <h3><span class="n">8</span><en>On a phone</en><es>En el teléfono</es></h3>
+      <p><en>The panel covers the whole screen. Open it with <b>side text</b> when you need it; × or <kbd>Esc</kbd> brings you back to your page. A rewrite starts on the blank page, with the old text waiting behind <b>side text</b>.</en><es>El panel ocupa toda la pantalla. Abrilo con <b>texto al lado</b> cuando lo necesites; × o <kbd>Esc</kbd> te devuelven a tu página. Una reescritura empieza en la página en blanco, con el texto viejo esperando detrás de <b>texto al lado</b>.</es></p>
+    </div>
+  </div>
+  <div class="tip"><p><en>Starting a rewrite, finishing it and restoring a version show a message at the bottom with <b>Undo</b> for a few seconds. Suggestions from the AI that you hadn't handled stay with the old text and come back if you return to it.</en><es>Empezar una reescritura, terminarla y restaurar una versión muestran abajo un mensaje con <b>Deshacer</b> durante unos segundos. Las sugerencias de la IA que no habías resuelto se quedan con el texto viejo y vuelven si volvés a él.</es></p></div>
+</section>
+
 <!-- ============ TOOLBAR ============ -->
 <section id="tools">
   <h2><en>Fiction toolbar</en><es>Barra para ficción</es> <small><en>top left, faint until you point at it</en><es>arriba a la izquierda, tenue hasta que la señalás</es></small></h2>
@@ -508,7 +605,7 @@ footer a{color:var(--fg)}
 
 <!-- ============ FILES ============ -->
 <section id="files">
-  <h2><en>Files</en><es>Archivos</es> <small><en>download, open, original</en><es>descargar, abrir, original</es></small></h2>
+  <h2><en>Files and versions</en><es>Archivos y versiones</es> <small><en>download, open, versions</en><es>descargar, abrir, versiones</es></small></h2>
   <div class="steps two">
     <div class="step">
       <div class="art">
@@ -520,7 +617,7 @@ footer a{color:var(--fg)}
         </div>
       </div>
       <h3><span class="n">1</span><en>Download</en><es>Descargar</es></h3>
-      <p><en>The floppy icon. Text as .txt or .md, or the <b>editing session</b>: text, pending suggestions, ignored list, original and settings. <kbd>Ctrl</kbd>+<kbd>S</kbd> downloads the session.</en><es>El ícono de disquete. El texto en .txt o .md, o la <b>sesión de edición</b>: texto, sugerencias pendientes, ignoradas, original y ajustes. <kbd>Ctrl</kbd>+<kbd>S</kbd> descarga la sesión.</es></p>
+      <p><en>The floppy icon. Text as .txt or .md, or the <b>editing session</b>: text, pending suggestions, ignored list, original, versions, a rewrite in progress, references and settings. <kbd>Ctrl</kbd>+<kbd>S</kbd> downloads the session.</en><es>El ícono de disquete. El texto en .txt o .md, o la <b>sesión de edición</b>: texto, sugerencias pendientes, ignoradas, original, versiones, una reescritura en curso, referencias y ajustes. <kbd>Ctrl</kbd>+<kbd>S</kbd> descarga la sesión.</es></p>
     </div>
     <div class="step">
       <div class="art">
@@ -541,16 +638,19 @@ ventanas fue…
         <p style="margin:8px 0 0;color:var(--a-dim)"><en>Folder icon, or drag the file onto the page</en><es>Ícono de carpeta, o arrastrá el archivo a la página</es></p>
       </div></div>
       <h3><span class="n">3</span><en>Open</en><es>Abrir</es></h3>
-      <p><en>A session file brings back the suggestions, ignored list and original. A plain .txt or .md starts clean.</en><es>Un archivo de sesión recupera las sugerencias, las ignoradas y el original. Un .txt o .md común empieza de cero.</es></p>
+      <p><en>A session file brings back everything it saved; a rewrite in progress continues where you left it. Its references join the ones you already have. A plain .txt or .md starts clean, and your references stay.</en><es>Un archivo de sesión recupera todo lo que guardó; una reescritura en curso sigue donde la dejaste. Sus referencias se suman a las que ya tenés. Un .txt o .md común empieza de cero, y tus referencias se quedan.</es></p>
     </div>
     <div class="step">
-      <div class="art"><div class="modal">
-        <div class="hd"><en>Original text</en><es>Texto original</es></div>
-        <div class="bd">Lo de seguir caminando como si nada, fue idea de Quique…</div>
-        <div class="ft"><span class="btn ring cur"><en>Restore original</en><es>Restaurar original</es></span><span class="btn pri"><en>Close</en><es>Cerrar</es></span></div>
+      <div class="art"><div class="modal" style="max-width:300px">
+        <div class="hd"><en>Versions</en><es>Versiones</es></div>
+        <div class="bd" style="line-height:1.55">
+          <div><en>Original (before the AI corrections)</en><es>Original (antes de las correcciones de la IA)</es> <span style="float:right"><span class="btn" style="padding:0 5px"><en>View</en><es>Ver</es></span></span></div>
+          <div style="margin-top:6px">v2 · <en>discarded</en><es>descartado</es> <span style="float:right"><span class="btn" style="padding:0 5px"><en>View</en><es>Ver</es></span> <span class="btn ring cur" style="padding:0 5px"><en>Restore</en><es>Restaurar</es></span></span><br><span style="color:var(--a-dim)">18 dic, 17:50 · 312</span></div>
+          <div style="margin-top:6px">v1 · <en>before rewrite</en><es>antes de reescribir</es><br><span style="color:var(--a-dim)">18 dic, 16:24 · 640</span></div>
+        </div>
       </div></div>
-      <h3><span class="n">4</span><en>Original</en><es>Original</es></h3>
-      <p><en><b>original</b>, top right: the text as it was when you last copied the prompt. <b>Restore original</b> puts it back; <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes that.</en><es><b>original</b>, arriba a la derecha: el texto como estaba la última vez que copiaste el prompt. <b>Restaurar original</b> lo vuelve a poner; <kbd>Ctrl</kbd>+<kbd>Z</kbd> lo deshace.</es></p>
+      <h3><span class="n">4</span><en>Versions</en><es>Versiones</es></h3>
+      <p><en><b>versions</b>, top right: the original (the text as it was when you last copied the prompt) and every saved version, numbered, with date, time and the reason it was saved. <b>View</b> opens it in the side text; <b>Restore</b> puts it in the editor, and the text you had is saved too; <b>Delete</b> removes it for good. Versions are saved when you start or finish a rewrite, restore one, or replace the original. Identical texts are saved once.</en><es><b>versiones</b>, arriba a la derecha: el original (el texto como estaba la última vez que copiaste el prompt) y cada versión guardada, numerada, con fecha, hora y el motivo por el que se guardó. <b>Ver</b> la abre en el texto al lado; <b>Restaurar</b> la pone en el editor, y el texto que tenías también se guarda; <b>Borrar</b> la elimina para siempre. Las versiones se guardan al empezar o terminar una reescritura, al restaurar una o al reemplazar el original. Un texto idéntico se guarda una sola vez.</es></p>
     </div>
   </div>
 </section>
@@ -561,7 +661,8 @@ ventanas fue…
   <div class="steps two">
     <div class="step">
       <div class="art"><div class="pop" style="min-width:230px">
-        <div class="it"><span class="lab"><en>Language</en><es>Idioma</es></span><span class="seg2"><span class="on">Auto</span><span>ES</span><span>EN</span></span></div><hr>
+        <div class="it"><span class="lab"><en>Interface language</en><es>Idioma de la interfaz</es></span><span class="seg2"><span class="on">Auto</span><span>ES</span><span>EN</span></span></div>
+        <div class="it"><span class="lab"><en>Text language</en><es>Idioma del texto</es></span><span class="seg2"><span class="on">Auto</span><span>ES</span><span>EN</span></span></div><hr>
         <div class="it"><span class="lab"><en>Long sentence from</en><es>Oración larga desde</es></span><span>30</span></div>
         <div class="it"><span class="lab"><en>Repetition range</en><es>Rango de repetición</es></span><span>50</span></div><hr>
         <div class="it"><span class="lab"><en>AI suggestions</en><es>Sugerencias de la IA</es></span><span class="ck"></span></div>
@@ -574,12 +675,13 @@ ventanas fue…
     <div class="step" style="border:0;padding:0">
       <table style="margin:0">
         <tr><th><en>Setting</en><es>Ajuste</es></th><th><en>What it does</en><es>Qué hace</es></th></tr>
-        <tr><td><en>Language</en><es>Idioma</es></td><td><en>Auto follows the device; ES or EN fixes it. It changes the interface, the rules, the word families and the prompt.</en><es>Auto sigue al dispositivo; ES o EN lo fijan. Cambia la interfaz, las reglas, las familias de palabras y el prompt.</es></td></tr>
+        <tr><td><en>Interface language</en><es>Idioma de la interfaz</es></td><td><en>The language of buttons and messages. Auto follows the device; ES or EN fixes it.</en><es>El idioma de los botones y mensajes. Auto sigue al dispositivo; ES o EN lo fijan.</es></td></tr>
+        <tr><td><en>Text language</en><es>Idioma del texto</es></td><td><en>Spanish or English, for the rules, the word families and the quotes button. Auto detects it from your text; ES or EN fixes it. Each side text detects its own.</en><es>Español o inglés, para las reglas, las familias de palabras y el botón de comillas. Auto lo detecta en tu texto; ES o EN lo fijan. Cada texto al lado detecta el suyo.</es></td></tr>
         <tr><td><en>Long sentence from</en><es>Oración larga desde</es></td><td><en>Words that make a sentence long. 30.</en><es>Palabras a partir de las cuales una oración es larga. 30.</es></td></tr>
         <tr><td><en>Repetition range</en><es>Rango de repetición</es></td><td><en>How far apart two uses still count as close. 50.</en><es>A qué distancia dos apariciones siguen contando como cercanas. 50.</es></td></tr>
         <tr><td><en>Show</en><es>Mostrar</es></td><td><en>AI suggestions, built-in rules, repetitions, long sentences, overused words: switch each kind of mark on or off.</en><es>Sugerencias de la IA, reglas, repeticiones, oraciones largas, sobreusadas: activá o desactivá cada tipo de marca.</es></td></tr>
         <tr><td><en>Clear ignored list</en><es>Vaciar ignoradas</es></td><td><en>Forgets every suggestion you ignored.</en><es>Olvida todas las sugerencias que ignoraste.</es></td></tr>
-        <tr><td><en>New document</en><es>Documento nuevo</es></td><td><en>Empties the editor. Download the session first to keep it.</en><es>Vacía el editor. Descargá la sesión antes para conservarla.</es></td></tr>
+        <tr><td><en>New document</en><es>Documento nuevo</es></td><td><en>Empties the editor, ends a rewrite and forgets its versions. References stay. Download the session first to keep it.</en><es>Vacía el editor, termina una reescritura y olvida sus versiones. Las referencias se quedan. Descargá la sesión antes para conservarla.</es></td></tr>
       </table>
     </div>
   </div>
@@ -595,7 +697,8 @@ ventanas fue…
     <tr><td><kbd>Alt</kbd>+<kbd>↓</kbd> <kbd>Alt</kbd>+<kbd>↑</kbd></td><td><en>Next / previous suggestion; with the map open, next / previous use</en><es>Sugerencia siguiente / anterior; con el mapa abierto, aparición siguiente / anterior</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td><td><en>Copy for corrections and open the AI menu</en><es>Copiar para corregir y abrir el menú de IA</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td><en>Show or hide the list of shortcuts in the editor</en><es>Mostrar u ocultar la lista de atajos en el editor</es></td></tr>
-    <tr><td><kbd>Esc</kbd></td><td><en>Close the card, a window or the map</en><es>Cerrar la tarjeta, una ventana o el mapa</es></td></tr>
+    <tr><td><kbd>Esc</kbd></td><td><en>Close the card, a window or the map; on a phone, the side text</en><es>Cerrar la tarjeta, una ventana o el mapa; en el teléfono, el texto al lado</es></td></tr>
+    <tr><td><kbd>Enter</kbd> <kbd>Shift</kbd>+<kbd>Enter</kbd></td><td><en>In the side text search: next / previous match</en><es>En el buscador del texto al lado: coincidencia siguiente / anterior</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td><en>Download the editing session</en><es>Descargar la sesión de edición</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td><en>Undo, accepted suggestions included</en><es>Deshacer, también las sugerencias aceptadas</es></td></tr>
     <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td><en>Moving the cursor onto an underline opens its card</en><es>Al mover el cursor sobre un subrayado se abre su tarjeta</es></td></tr>
@@ -628,6 +731,8 @@ ventanas fue…
     <tr><th><en>Problem</en><es>Problema</es></th><th><en>What to do</en><es>Qué hacer</es></th></tr>
     <tr><td><en>My text is gone</en><es>Desapareció mi texto</es></td><td><en>It lives in the browser where you wrote it. Another browser, a private window or clearing browsing data starts empty. Keep session downloads.</en><es>Vive en el navegador donde lo escribiste. Otro navegador, una ventana privada o borrar los datos de navegación arrancan vacíos. Guardá descargas de sesión.</es></td></tr>
     <tr><td><en>Two unrelated words in one family</en><es>Dos palabras sin relación en una familia</es></td><td><en>The root rules joined them. Check the forms listed in the map.</en><es>Las reglas de raíz las juntaron. Mirá las formas que lista el mapa.</es></td></tr>
+    <tr><td><en>I went back to the wrong text</en><es>Volví al texto equivocado</es></td><td><en>Click <b>Undo</b> in the message at the bottom. Later, open <b>versions</b>: the text you left is there, ready to restore.</en><es>Hacé clic en <b>Deshacer</b> en el mensaje de abajo. Más tarde, abrí <b>versiones</b>: el texto que dejaste está ahí, listo para restaurar.</es></td></tr>
+    <tr><td><en>My references are gone</en><es>Desaparecieron mis referencias</es></td><td><en>Very long references may not fit in the browser's storage; the status line says so when it happens. Open your last session download: it has them.</en><es>Las referencias muy largas pueden no entrar en el almacenamiento del navegador; la línea de estado lo avisa cuando pasa. Abrí tu última descarga de sesión: ahí están.</es></td></tr>
     <tr><td><en>Too many colours</en><es>Demasiados colores</es></td><td><en>Lower the repetition range, or switch Repetitions off for a while.</en><es>Bajá el rango de repetición, o desactivá Repeticiones por un rato.</es></td></tr>
   </table>
 </section>

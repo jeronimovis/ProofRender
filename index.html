@@ -159,11 +159,50 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #aiPop .item{display:flex !important;justify-content:space-between;gap:14px}
 #aiPop .item span:last-child{color:var(--dim)}
 @media (max-width:1240px) and (min-width:721px){
-  body.mapon .page{margin-left:max(0px,calc((100vw - 250px - 740px) / 2));margin-right:250px}
+  body.mapon:not(.sideon) .page{margin-left:max(0px,calc((100vw - 250px - 740px) / 2));margin-right:250px}
 }
+
+/* side panel: before rewrite, references, versions */
+:root{--sideW:clamp(320px,34vw,600px);--mapW:0px}
+body.mapon{--mapW:250px}
+#side{position:fixed;left:18px;top:60px;bottom:52px;width:var(--sideW);display:none;flex-direction:column;z-index:15;
+  background:var(--bg);border-right:1px solid var(--line)}
+#side.on{display:flex}
+#side .shd{display:flex;align-items:center;gap:4px;padding:0 14px 8px 0;font-size:12px}
+#side select{flex:1;min-width:0;background:var(--bg);color:var(--fg);border:1px solid var(--line);font:inherit;padding:5px 6px;outline:none}
+#side .sb{width:28px;height:28px;color:var(--dim);display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+#side .sb:hover{color:var(--fg);background:var(--hover)}
+#side .ssr{display:flex;align-items:center;gap:8px;padding:0 14px 10px 0}
+#side .ssr input{flex:1;min-width:0;background:transparent;border:1px solid var(--line);color:var(--fg);font:inherit;font-size:12px;padding:5px 8px;outline:none}
+#side .ssr input::placeholder{color:var(--faint)}
+#side .ssr span{font-size:11px;color:var(--dim);white-space:nowrap}
+#sideScroll{flex:1;overflow-y:auto;padding:4px 18px 40px 0}
+#sideText{font-family:var(--font);font-size:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:break-word;color:var(--fg)}
+#sideText span{text-decoration-thickness:2px;text-underline-offset:5px}
+#sideText .hit{outline:1px solid var(--dim)}
+#sideText .hit.cur{outline:2px solid var(--fg)}
+#sideEmpty{color:var(--dim);font-size:12.5px;line-height:1.7;white-space:normal}
+@media (min-width:1001px){
+  body.sideon .page{margin-left:calc(var(--sideW) + 18px + max(16px, (100vw - var(--sideW) - 18px - var(--mapW) - 740px) / 2));margin-right:var(--mapW)}
+}
+@media (max-width:1000px){
+  #side{left:0;right:0;top:44px;bottom:38px;width:auto;padding:12px 0 0 16px;z-index:25;border-right:0;border-top:1px solid var(--line);
+    box-shadow:0 10px 30px rgba(0,0,0,.28)}
+  body.sideon #map{z-index:26}
+}
+#top button.on{color:var(--fg)}
+#rwTag{display:none;padding:5px 8px;color:var(--punct);white-space:nowrap}
+#rwTag:hover{background:var(--hover)}
+.ulist .vbtns{display:flex;gap:6px;flex-shrink:0}
+.ulist .vbtns .btn{padding:5px 9px}
+.box p{margin:0 0 12px;line-height:1.65}
+.box input.txt{width:100%;background:transparent;border:1px solid var(--line);color:var(--fg);font:inherit;padding:8px 10px;outline:none;margin-bottom:10px}
+
 #toast{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);background:var(--fg);color:var(--bg);font-size:12px;
   padding:8px 14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
+#toast.act{pointer-events:auto}
+#toast button{margin-left:14px;color:inherit;font-weight:600;text-decoration:underline}
 #drop{position:fixed;inset:0;border:2px dashed var(--dim);z-index:70;display:none;pointer-events:none}
 @media (max-width:720px){.page{padding:90px 20px 160px}#top{overflow-x:auto}#status{max-width:30vw}}
 </style>
@@ -183,10 +222,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
     <button id="fixQuotes" data-tt="tQuotes" data-t="quotes"></button>
   </div>
   <div class="grp">
+    <button id="rwBtn" data-tt="tRewrite"></button>
+    <button id="sideBtn" data-tt="tSide" data-t="side"></button>
+    <span class="sep"></span>
     <button id="copyPrompt" data-tt="tCopy" data-t="copyPrompt"></button>
     <button id="pasteResult" data-tt="pasteTitle" data-t="pasteResult"></button>
     <span class="sep"></span>
-    <button id="showOrig" data-tt="tOrig" data-t="original"></button>
+    <button id="showVers" data-tt="tVers" data-t="versions"></button>
   </div>
 </div>
 
@@ -216,6 +258,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 5v14" /><path d="M12 5a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
     <a class="ic" id="helpBtn" href="reference.html" target="_blank" rel="noopener" data-tt="tHelp">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7"/><circle cx="12" cy="17.2" r=".6" fill="currentColor" stroke="none"/></svg></a>
+    <button id="rwTag" data-tt="tRwTag" data-t="rewriting"></button>
     <span id="status"></span>
   </div>
   <div class="grp">
@@ -237,6 +280,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 
 <div class="pop" id="setPop" style="left:74px;min-width:280px">
   <div class="row"><label data-t="language"></label><div class="seg" id="langSeg"><button data-l="auto" data-t="auto"></button><button data-l="es">ES</button><button data-l="en">EN</button></div></div>
+  <div class="row"><label data-t="sTextLang"></label><div class="seg" id="tlangSeg"><button data-l="auto" data-t="auto"></button><button data-l="es">ES</button><button data-l="en">EN</button></div></div>
   <hr>
   <div class="row"><label data-t="longFrom"></label><span><input type="number" id="longN" min="10" max="120"> <span data-t="wordsU"></span></span></div>
   <div class="row"><label data-t="repRange"></label><span><input type="number" id="repN" min="10" max="400"> <span data-t="wordsU"></span></span></div>
@@ -268,11 +312,36 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   <div class="ft"><label class="keep"><input type="checkbox" id="keepOld"> <span data-t="keepOld"></span></label><button class="btn" data-close data-t="cancel"></button><button class="btn pri" id="applyPaste" data-t="apply"></button></div>
 </div></div>
 
-<div class="modal" id="origModal"><div class="box">
-  <div class="hd"><span data-t="origTitle"></span><button class="x btn" data-close>×</button></div>
-  <div class="bd"><div class="orig" id="origText"></div></div>
-  <div class="ft"><button class="btn" id="restoreOrig" data-t="restore"></button><button class="btn pri" data-close data-t="close"></button></div>
+<aside id="side">
+  <div class="shd"><select id="sideSel"></select><button class="sb" id="sideAdd" data-tt="tAddRef">+</button><button class="sb" id="sideDel" data-tt="tDelRef">−</button><button class="sb" id="sideClose" data-tt="close">×</button></div>
+  <div class="ssr"><input id="sideFind" type="text" data-tp="findPh" autocomplete="off"><span id="sideFindN"></span></div>
+  <div id="sideScroll"><div id="sideText"></div></div>
+</aside>
+
+<div class="modal" id="rwStartModal"><div class="box" style="width:min(520px,100%)">
+  <div class="hd"><span data-t="rwTitle"></span><button class="x btn" data-close>×</button></div>
+  <div class="bd"><p data-t="rwExplain1"></p><p data-t="rwExplain2"></p></div>
+  <div class="ft"><button class="btn" data-close data-t="cancel"></button><button class="btn pri" id="rwStartGo" data-t="start"></button></div>
 </div></div>
+
+<div class="modal" id="rwEndModal"><div class="box" style="width:min(560px,100%)">
+  <div class="hd"><span data-t="rwEndTitle"></span><button class="x btn" data-close>×</button></div>
+  <div class="bd"><p data-t="rwEndQ"></p></div>
+  <div class="ft"><button class="btn" data-close data-t="stay"></button><button class="btn" id="rwBack" data-t="goBack"></button><button class="btn pri" id="rwKeep" data-t="keepNew"></button></div>
+</div></div>
+
+<div class="modal" id="verModal"><div class="box">
+  <div class="hd"><span data-t="versTitle"></span><button class="x btn" data-close>×</button></div>
+  <div class="bd"><div class="ulist" id="verList"></div></div>
+  <div class="ft"><button class="btn pri" data-close data-t="close"></button></div>
+</div></div>
+
+<div class="modal" id="refModal"><div class="box">
+  <div class="hd"><span data-t="refTitle"></span><button class="x btn" data-close>×</button></div>
+  <div class="bd"><input class="txt" id="refName" data-tp="refName"><textarea id="refText" data-tp="refPaste"></textarea><div class="msg" id="refMsg"></div></div>
+  <div class="ft"><button class="btn" id="refOpen" data-t="openFile" style="margin-right:auto"></button><button class="btn" data-close data-t="cancel"></button><button class="btn pri" id="refAdd" data-t="add"></button></div>
+</div></div>
+<input type="file" id="refFile" accept=".md,.txt,text/plain,text/markdown" hidden>
 
 <div class="modal" id="unplacedModal"><div class="box">
   <div class="hd"><span data-t="unplacedTitle"></span><button class="x btn" data-close>×</button></div>
@@ -309,7 +378,7 @@ const T = {
   tWaiting:'Suggestions on the same words as another one. They appear once you accept or ignore that one.',
   tUnplaced:"Suggestions that couldn't be placed in the text", tErr:'Errors — click for next', tPunct:'Punctuation & typography — click for next',
   aiPick:'Prompt copied. Paste it into:', aiFail:'Could not copy the prompt.', tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
-  language:'Language', auto:'Auto', longFrom:'Long sentence from', repRange:'Repetition range', wordsU:'words',
+  language:'Interface language', auto:'Auto', longFrom:'Long sentence from', repRange:'Repetition range', wordsU:'words',
   sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words',
   clearIgn:'Clear ignored list', newDoc:'New document', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use)', kGen:'General', kCopy:'Copy for corrections and open the AI menu', kSave:'Download the editing session', kUndo:'Undo, accepted suggestions included', kEsc:'Close the card, a window or the map', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
   origTitle:'Original text', restore:'Restore original', unplacedTitle:"Couldn't place these", discardAll:'Discard all', discard:'Discard',
@@ -324,7 +393,24 @@ const T = {
   noOrig:'No original yet — it is saved when you click copy for corrections', cRestore:'Replace the current text with the original?',
   cClearIgn:'Forget all ignored suggestions?', ignCleared:'Ignored list cleared',
   cNew:'Start a new document? Download the session first if you want to keep it.', downloaded:'Downloaded {0}',
-  cReplace:'Replace the current text with “{0}”?', damaged:'Session data was damaged — loaded the text only', opened:'Opened {0}'
+  cReplace:'Replace the current text with “{0}”?', damaged:'Session data was damaged — loaded the text only', opened:'Opened {0}',
+  sTextLang:'Text language', rewrite:'rewrite', finishRw:'finish rewrite', tRewrite:'Start from a blank page, with your current text on the side',
+  rewriting:'● rewriting', tRwTag:'Rewrite mode is on — click to finish', side:'side text', tSide:'Show a text next to the editor: a reference, the text before the rewrite, or an older version',
+  versions:'versions', tVers:'Original, earlier versions and discarded texts',
+  rwTitle:'Rewrite mode', rwExplain1:'Your current text moves to the side as a read-only text, and you start on a blank page.',
+  rwExplain2:'Nothing is deleted: the current text is also saved in versions. When you finish, you choose which text to keep.',
+  start:'Start rewrite', rwEndTitle:'Finish rewrite', rwEndQ:'Which text do you want to keep working on? The other one is saved in versions.',
+  keepNew:'Keep the new text', goBack:'Go back to the old text', stay:'Keep rewriting', undo:'Undo',
+  rwStarted:'Rewrite mode on', rwKept:'Kept the new text', rwBack:'Back to the old text — the new one is in versions', rwEmptyBack:'Rewrite closed — back to your text',
+  versTitle:'Versions', vOrig:'Original (before the AI corrections)', vCurrent:'Current text', view:'View', restoreB:'Restore', del:'Delete',
+  noVers:'No saved versions yet. They are saved when you start a rewrite, finish one, restore a version or replace the original.',
+  cDelVer:'Delete {0} for good?', restored:'Restored {0} — the text you had is in versions',
+  rBefore:'before rewrite', rDiscard:'discarded (went back to the old text)', rReplaced:'replaced by a restore', rOrig:'original replaced',
+  sBefore:'Before rewrite', sOrig:'Original', addRefOpt:'+ Add reference…', tAddRef:'Add a reference', tDelRef:'Remove this reference',
+  cDelRef:'Remove the reference “{0}”?', findPh:'Search in this text', noSide:'Nothing to show yet. Add a reference with +: open a .txt or .md, or paste a text.',
+  refTitle:'Add reference', refName:'Name (optional)', refPaste:'Paste a text here, or open a file.', openFile:'Open file…', add:'Add',
+  refEmpty:'The text is empty.', refAdded:'Reference added: {0}', reference:'Reference', mText:'Text', mRw:'Rewrite', closeN:'{0} close',
+  refsUnsaved:'Saved — references too big to keep in this browser'
  },
  es: {
   tRaya:'Raya (diálogo)', tAngle:'Comillas angulares', tCurly:'Comillas inglesas', tEll:'Puntos suspensivos', tQ:'Signos de pregunta', tEx:'Signos de exclamación',
@@ -337,7 +423,7 @@ const T = {
   tWaiting:'Sugerencias sobre las mismas palabras que otra. Aparecen cuando aceptás o ignorás esa.',
   tUnplaced:'Sugerencias que no se pudieron ubicar en el texto', tErr:'Errores — clic para el siguiente', tPunct:'Puntuación y tipografía — clic para el siguiente',
   aiPick:'Prompt copiado. Pegalo en:', aiFail:'No se pudo copiar el prompt.', tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
-  language:'Idioma', auto:'Auto', longFrom:'Oración larga desde', repRange:'Rango de repetición', wordsU:'palabras',
+  language:'Idioma de la interfaz', auto:'Auto', longFrom:'Oración larga desde', repRange:'Rango de repetición', wordsU:'palabras',
   sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas',
   clearIgn:'Vaciar lista de ignoradas', newDoc:'Documento nuevo', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior)', kGen:'General', kCopy:'Copiar para corregir y abrir el menú de IA', kSave:'Descargar la sesión de edición', kUndo:'Deshacer, también las sugerencias aceptadas', kEsc:'Cerrar la tarjeta, una ventana o el mapa', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
   origTitle:'Texto original', restore:'Restaurar original', unplacedTitle:'No se pudieron ubicar', discardAll:'Descartar todas', discard:'Descartar',
@@ -352,7 +438,24 @@ const T = {
   noOrig:'Todavía no hay original — se guarda cuando usás copiar para corregir', cRestore:'¿Reemplazar el texto actual por el original?',
   cClearIgn:'¿Olvidar todas las sugerencias ignoradas?', ignCleared:'Lista de ignoradas vaciada',
   cNew:'¿Empezar un documento nuevo? Si querés conservar este, descargá la sesión primero.', downloaded:'Descargado: {0}',
-  cReplace:'¿Reemplazar el texto actual por «{0}»?', damaged:'Los datos de la sesión estaban dañados — cargué solo el texto', opened:'Abierto: {0}'
+  cReplace:'¿Reemplazar el texto actual por «{0}»?', damaged:'Los datos de la sesión estaban dañados — cargué solo el texto', opened:'Abierto: {0}',
+  sTextLang:'Idioma del texto', rewrite:'reescribir', finishRw:'terminar reescritura', tRewrite:'Empezar en una página en blanco, con tu texto actual al lado',
+  rewriting:'● reescribiendo', tRwTag:'El modo reescritura está activo — clic para terminar', side:'texto al lado', tSide:'Mostrar un texto al lado del editor: una referencia, el texto antes de reescribir o una versión anterior',
+  versions:'versiones', tVers:'Original, versiones anteriores y textos descartados',
+  rwTitle:'Modo reescritura', rwExplain1:'Tu texto actual pasa al costado, como texto de solo lectura, y empezás en una página en blanco.',
+  rwExplain2:'No se borra nada: el texto actual también se guarda en versiones. Cuando terminás, elegís con qué texto quedarte.',
+  start:'Empezar a reescribir', rwEndTitle:'Terminar la reescritura', rwEndQ:'¿Con qué texto querés seguir trabajando? El otro queda guardado en versiones.',
+  keepNew:'Quedarme con el texto nuevo', goBack:'Volver al texto anterior', stay:'Seguir reescribiendo', undo:'Deshacer',
+  rwStarted:'Modo reescritura activado', rwKept:'Te quedaste con el texto nuevo', rwBack:'Volviste al texto anterior — el nuevo está en versiones', rwEmptyBack:'Reescritura cerrada — volviste a tu texto',
+  versTitle:'Versiones', vOrig:'Original (antes de las correcciones de la IA)', vCurrent:'Texto actual', view:'Ver', restoreB:'Restaurar', del:'Borrar',
+  noVers:'Todavía no hay versiones guardadas. Se guardan al empezar o terminar una reescritura, al restaurar una versión o al reemplazar el original.',
+  cDelVer:'¿Borrar {0} para siempre?', restored:'Restauraste {0} — el texto que tenías está en versiones',
+  rBefore:'antes de reescribir', rDiscard:'descartado (volviste al texto anterior)', rReplaced:'reemplazado al restaurar', rOrig:'original reemplazado',
+  sBefore:'Antes de reescribir', sOrig:'Original', addRefOpt:'+ Agregar referencia…', tAddRef:'Agregar una referencia', tDelRef:'Quitar esta referencia',
+  cDelRef:'¿Quitar la referencia «{0}»?', findPh:'Buscar en este texto', noSide:'Todavía no hay nada para mostrar. Agregá una referencia con +: abrí un .txt o .md, o pegá un texto.',
+  refTitle:'Agregar referencia', refName:'Nombre (opcional)', refPaste:'Pegá un texto acá, o abrí un archivo.', openFile:'Abrir archivo…', add:'Agregar',
+  refEmpty:'El texto está vacío.', refAdded:'Referencia agregada: {0}', reference:'Referencia', mText:'Texto', mRw:'Reescritura', closeN:'{0} cerca',
+  refsUnsaved:'Guardado — las referencias son demasiado grandes para este navegador'
  }
 };
 const L = () => state.lang === 'auto' ? ((navigator.languages?.[0] || navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en') : state.lang;
@@ -371,31 +474,45 @@ const state = {
   ai: [],          // {id, find, replace, type, severity, note, before}
   ignored: [],     // keys
   original: null,
-  theme: 'dark'
+  theme: 'dark',
+  textLang: 'auto',  // language of the text being analysed: auto / es / en
+  history: [],       // saved versions {id, v, at, reason, text}
+  vn: 0,             // last version number
+  rewrite: null,     // {before, at, ai} while rewrite mode is on
+  refs: [],          // references {id, name, text}
+  side: null,        // what the side panel shows {kind:'before'|'ref'|'orig'|'ver', id}
+  sideOn: false
 };
 let placed = [];     // current suggestions with start/end
 let repRanges = [];  // {start,end,key,color,count}
 let sentRanges = []; // {start,end,words}
 let activeId = null;
 let TOK = [], FAM = new Map(), OVER = new Set(), overTh = 4;
-let mapKey = null, mapOcc = [], mapIdx = 0;
+let MA = null, SA = null, curLang = 'en';   // analysis of the main text / of the side text
+let mapKey = null, mapOcc = [], mapIdx = 0, mapSide = 'main';
 let uid = 1;
 
 /* ---------- storage ---------- */
 const LS = 'proofrender:v1';
 function persist(){
-  try { localStorage.setItem(LS, JSON.stringify({ text: ta.value, ...state, langV2: true })); setStatus(t('saved')); }
-  catch(e){ setStatus(t('unsaved')); }
+  const data = { text: ta.value, ...state, langV2: true };
+  try { localStorage.setItem(LS, JSON.stringify(data)); setStatus(t('saved')); }
+  catch(e){
+    // references can be long: if the browser refuses, keep everything else
+    try { localStorage.setItem(LS, JSON.stringify({ ...data, refs: [] })); setStatus(t('refsUnsaved')); }
+    catch(_){ setStatus(t('unsaved')); }
+  }
 }
 function restore(){
   try {
     const d = JSON.parse(localStorage.getItem(LS) || 'null');
     if (!d) return;
     ta.value = d.text || '';
-    for (const k of ['lang','longN','repN','ai','ignored','original','theme']) if (d[k] !== undefined) state[k] = d[k];
+    for (const k of ['lang','longN','repN','ai','ignored','original','theme','textLang','history','vn','rewrite','refs','side','sideOn']) if (d[k] !== undefined) state[k] = d[k];
     if (!d.langV2) state.lang = 'auto';
     if (d.show) Object.assign(state.show, d.show);
     state.ai.forEach(s => { s.id = uid++; });
+    if (state.rewrite) (state.rewrite.ai || []).forEach(s => { s.id = uid++; });
   } catch(e){}
 }
 
@@ -471,16 +588,33 @@ function stemEN(w){
   if (w.length > 3 && w.endsWith('y')) w = w.slice(0, -1) + 'i';
   return w;
 }
-const stem = w => L() === 'es' ? stemES(w) : stemEN(w);
+const stemFor = lang => lang === 'es' ? stemES : stemEN;
+
+/* ---------- language of a text (only Spanish or English) ---------- */
+const ES_W = new Set('de la que el en los se del las un por con una su para es al lo como más pero sus le ya fue este ha sí porque esta son entre cuando muy sin sobre también hasta hay donde quien desde todo nos durante todos les ni ese eso esto ellos antes yo otro él ella nada qué está estaba era había'.split(' '));
+const EN_W = new Set('the of and to in is that it was for on are with as his they be at have this from or had by not but what all were we when your can said there an which she do how their if will about out them then these so some her would him into has more could people my than been who its now did get just'.split(' '));
+function detectLang(text){
+  let es = 0, en = 0, n = 0;
+  for (const m of text.matchAll(WORD_RE)){
+    const w = m[0].toLowerCase();
+    if (ES_W.has(w)) es++; else if (EN_W.has(w)) en++;
+    if (++n > 5000) break;
+  }
+  es += (text.slice(0, 30000).match(/[ñ¿¡]/gi) || []).length;
+  if (!es && !en) return L();
+  return es >= en ? 'es' : 'en';
+}
+const mainLang = () => state.textLang === 'auto' ? detectLang(ta.value) : state.textLang;
 
 /* ---------- analysis ---------- */
 const WORD_RE = /[\p{L}\p{M}][\p{L}\p{M}'’\-]*/gu;
 function colorFor(k){ let h = 0; for (const ch of k) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return REP_COLORS[h % REP_COLORS.length]; }
 const REP_COLORS = [[229,115,122],[227,185,100],[127,159,240],[120,200,150],[200,130,220],[90,190,200],[240,150,90],[170,170,90]];
 
-function analyze(text){
+function analyzeText(text, lang){
+  const stem = stemFor(lang);
+  let sentRanges = [], repRanges = [], TOK, FAM, OVER, overTh;
   // sentences
-  sentRanges = [];
   if (state.show.long){
     const re = /[^.!?…\n]*(?:[.!?…]+["»”’)\]]*|\n|$)/g; let m;
     while ((m = re.exec(text)) !== null){
@@ -501,7 +635,6 @@ function analyze(text){
   if (state.show.over) for (const [k, l] of FAM) if (l.length >= overTh) OVER.add(k);
 
   // repetitions close together
-  repRanges = [];
   if (state.show.rep){
     const toks = TOK;
     const covered = new Array(toks.length).fill(false);
@@ -548,11 +681,13 @@ function analyze(text){
     }
     repRanges.sort((a,b) => a.start - b.start);
   }
+  return { text, lang, TOK, FAM, OVER, overTh, sentRanges, repRanges };
 }
 
 /* all places a family or phrase appears, with "close" = another one nearby */
-function famOcc(key){
-  if (!key) return [];
+function famOcc(key, A = MA){
+  if (!key || !A) return [];
+  const { TOK, FAM } = A;
   let out = [];
   if (key.includes(' ')){
     const parts = key.split(' '), n = parts.length;
@@ -565,7 +700,9 @@ function famOcc(key){
   out.forEach((o, j) => { o.close = (j > 0 && o.ti - out[j-1].ti <= win) || (j < out.length-1 && out[j+1].ti - o.ti <= win); });
   return out;
 }
-function keyAt(p){
+function keyAt(p, A = MA){
+  if (!A) return null;
+  const { repRanges, TOK, OVER } = A;
   const R = repRanges.find(r => r.start <= p && r.end >= p); if (R) return R.key;
   const t = TOK.find(t => t.s <= p && t.e >= p);
   if (t && t.st && OVER.has(t.st)) return t.st;
@@ -585,7 +722,7 @@ function ruleSuggestions(text){
     if (state.ignored.includes(key)) return;
     out.push(withMark({ id: 'r' + rule + start, start, end, find, replace, type, severity, note, source: 'rule', key }, text));
   };
-  const es = L() === 'es';
+  const es = curLang === 'es';
   let m;
   const run = (re, fn) => { re.lastIndex = 0; while ((m = re.exec(text)) !== null){ fn(m); if (m[0] === '') re.lastIndex++; } };
 
@@ -676,26 +813,11 @@ function placeAI(text){
 
 /* ---------- render ---------- */
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-function render(){
-  const text = ta.value;
-  analyze(text);
-  const ai = state.show.ai ? placeAI(text) : (placeAI(text), []);
-  const rules = state.show.rules ? ruleSuggestions(text) : [];
-  // AI wins over rules on overlap
-  const rs = rules.filter(r => !ai.some(a => r.start < a.end && r.end > a.start));
-  placed = [...ai, ...rs].sort((a,b) => a.start - b.start);
-
-  // boundaries
+/* the highlighted text, as HTML: one span per stretch that shares the same marks */
+function buildHTML(text, o){
   const pts = new Set([0, text.length]);
-  sentRanges.forEach(r => { pts.add(r.start); pts.add(r.end); });
-  repRanges.forEach(r => { pts.add(r.start); pts.add(r.end); });
-  placed.forEach(r => { pts.add(r.ms); pts.add(r.me); });
-  mapOcc = mapKey ? famOcc(mapKey) : [];
-  if (mapKey && !mapOcc.length) closeMap(true);
-  if (mapIdx >= mapOcc.length) mapIdx = Math.max(0, mapOcc.length - 1);
-  mapOcc.forEach(r => { pts.add(r.s); pts.add(r.e); });
-  const ovR = [];
-  if (OVER.size) TOK.forEach(t => { if (t.st && OVER.has(t.st)){ ovR.push(t); pts.add(t.s); pts.add(t.e); } });
+  const add = (l, sk, ek) => l.forEach(r => { pts.add(r[sk]); pts.add(r[ek]); });
+  add(o.sent, 'start', 'end'); add(o.rep, 'start', 'end'); add(o.placed, 'ms', 'me'); add(o.occ, 's', 'e'); add(o.ov, 's', 'e'); add(o.hits, 's', 'e');
   const cuts = [...pts].sort((a,b) => a-b);
   let html = '';
   // segments come in order, so each list is walked once with a pointer
@@ -707,30 +829,148 @@ function render(){
       return -1;
     };
   };
-  const atL = walker(sentRanges, 'start', 'end'), atR = walker(repRanges, 'start', 'end'), atS = walker(placed, 'ms', 'me'),
-        atF = walker(mapOcc, 's', 'e'), atO = walker(ovR, 's', 'e');
+  const atL = walker(o.sent, 'start', 'end'), atR = walker(o.rep, 'start', 'end'), atS = walker(o.placed, 'ms', 'me'),
+        atF = walker(o.occ, 's', 'e'), atO = walker(o.ov, 's', 'e'), atH = walker(o.hits, 's', 'e');
+  const mc = o.key ? colorFor(o.key).join(',') : '';
   for (let k = 0; k < cuts.length - 1; k++){
     const a = cuts[k], b = cuts[k+1];
     if (a === b) continue;
     const seg = text.slice(a, b);
-    const Lr = sentRanges[atL(a, b)];
-    const R = repRanges[atR(a, b)];
-    const S = placed[atS(a, b)];
-    const fi = atF(a, b);
+    const Lr = o.sent[atL(a, b)];
+    const R = o.rep[atR(a, b)];
+    const S = o.placed[atS(a, b)];
+    const fi = atF(a, b), hi = atH(a, b);
     const oi = atO(a, b), O = !S && oi >= 0;
-    if (!Lr && !R && !S && fi < 0 && !O){ html += esc(seg); continue; }
+    if (!Lr && !R && !S && fi < 0 && !O && hi < 0){ html += esc(seg); continue; }
     const bgs = [];
     if (R) bgs.push(`linear-gradient(rgba(${R.color.join(',')},var(--repA)),rgba(${R.color.join(',')},var(--repA)))`);
     if (Lr) bgs.push(`linear-gradient(var(${Lr.very ? '--vlong' : '--long'}),var(${Lr.very ? '--vlong' : '--long'}))`);
-    const cls = S ? `u-${S.severity}${S.id === activeId ? ' u-active' : ''}` : (O ? 'ov' : '');
+    let cls = S ? `u-${S.severity}${S.id === activeId ? ' u-active' : ''}` : (O ? 'ov' : '');
+    if (hi >= 0) cls += ' hit' + (hi === o.hitIdx ? ' cur' : '');
     let st = bgs.length ? `background:${bgs.join(',')};` : '';
-    if (fi >= 0) st += `box-shadow:inset 0 0 0 ${fi === mapIdx ? 2 : 1}px rgb(${colorFor(mapKey).join(',')});`;
-    html += `<span class="${cls}"${S ? ` data-s="${S.id}"` : ''}${fi >= 0 ? ` data-f="${fi}"` : ''}${st ? ` style="${st}"` : ''}>${esc(seg)}</span>`;
+    if (fi >= 0) st += `box-shadow:inset 0 0 0 ${fi === o.idx ? 2 : 1}px rgb(${mc});`;
+    html += `<span class="${cls.trim()}"${S ? ` data-s="${S.id}"` : ''}${fi >= 0 ? ` data-f="${fi}"` : ''}${hi >= 0 ? ` data-h="${hi}"` : ''}${st ? ` style="${st}"` : ''}>${esc(seg)}</span>`;
   }
-  bd.innerHTML = html + '\n ';
+  return html;
+}
+const overOf = A => A.OVER.size ? A.TOK.filter(t => t.st && A.OVER.has(t.st)) : [];
+
+function render(){
+  const text = ta.value;
+  curLang = mainLang();
+  MA = analyzeText(text, curLang);
+  ({ TOK, FAM, OVER, overTh, sentRanges, repRanges } = MA);
+  const ai = state.show.ai ? placeAI(text) : (placeAI(text), []);
+  const rules = state.show.rules ? ruleSuggestions(text) : [];
+  // AI wins over rules on overlap
+  const rs = rules.filter(r => !ai.some(a => r.start < a.end && r.end > a.start));
+  placed = [...ai, ...rs].sort((a,b) => a.start - b.start);
+
+  ensureSide();
+  if (mapSide === 'side' && !SA) closeMap(true);
+  mapOcc = mapKey ? famOcc(mapKey, mapSide === 'side' ? SA : MA) : [];
+  if (mapKey && !mapOcc.length) closeMap(true);
+  if (mapIdx >= mapOcc.length) mapIdx = Math.max(0, mapOcc.length - 1);
+  const onMain = mapSide === 'main';
+  bd.innerHTML = buildHTML(text, { sent: sentRanges, rep: repRanges, placed, occ: onMain ? mapOcc : [], ov: overOf(MA), hits: [],
+    key: mapKey, idx: mapIdx }) + '\n ';
+  renderSide();
   autosize();
   updateBars();
   if (mapKey) updateMap();
+}
+
+/* ---------- side panel ---------- */
+let sideMemo = '', sideHits = [], findQ = '', findIdx = 0;
+const narrow = () => window.innerWidth <= 1000;
+const fmtDate = iso => new Date(iso).toLocaleString(L() === 'es' ? 'es-AR' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const verOf = id => state.history.find(h => h.id === id);
+const short = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+function sideOptions(){
+  const o = [];
+  if (state.rewrite) o.push({ kind: 'before', key: 'before', label: t('sBefore'), text: state.rewrite.before });
+  state.refs.forEach(r => o.push({ kind: 'ref', id: r.id, key: 'ref:' + r.id, label: r.name, text: r.text }));
+  if (state.original !== null) o.push({ kind: 'orig', key: 'orig', label: t('sOrig'), text: state.original });
+  if (state.side?.kind === 'ver'){ const v = verOf(state.side.id); if (v) o.push({ kind: 'ver', id: v.id, key: 'ver:' + v.id, label: `v${v.v} · ${t(v.reason)}`, text: v.text }); }
+  return o;
+}
+const keyOfSide = s => !s ? '' : s.kind === 'ref' || s.kind === 'ver' ? s.kind + ':' + s.id : s.kind;
+function sideSource(){
+  const opts = sideOptions();
+  if (!opts.length) return null;
+  let src = opts.find(o => o.key === keyOfSide(state.side));
+  if (!src){ src = opts[0]; state.side = { kind: src.kind, id: src.id }; }
+  return src;
+}
+const cfgKey = () => [state.longN, state.repN, state.show.rep, state.show.long, state.show.over].join(',');
+/* analyse the side text (only when it or the settings change) */
+function ensureSide(){
+  if (!state.sideOn){ SA = null; return null; }
+  const src = sideSource();
+  if (!src){ SA = null; return null; }
+  if (!SA || SA.srcKey !== src.key || SA.text !== src.text || SA.cfg !== cfgKey()){
+    SA = analyzeText(src.text, detectLang(src.text));
+    SA.srcKey = src.key; SA.cfg = cfgKey(); SA.label = src.label; SA.kind = src.kind;
+    sideMemo = '';
+  }
+  SA.label = src.label;
+  return src;
+}
+function findHits(text, q){
+  const out = []; if (!q) return out;
+  const norm = x => deacc(x.toLowerCase());
+  const T = norm(text), Q = norm(q);
+  if (T.length !== text.length) return out;   // a character changed size: give up rather than mark the wrong place
+  let i = 0; while ((i = T.indexOf(Q, i)) !== -1){ out.push({ s: i, e: i + Q.length }); i += Q.length || 1; }
+  return out;
+}
+function renderSide(){
+  const el = $('#side');
+  el.classList.toggle('on', state.sideOn);
+  document.body.classList.toggle('sideon', state.sideOn);
+  if (!state.sideOn) return;
+  const opts = sideOptions(), sel = $('#sideSel');
+  const ohtml = opts.map(o => `<option value="${esc(o.key)}">${esc(short(o.label, 60))}</option>`).join('') + `<option value="__add">${esc(t('addRefOpt'))}</option>`;
+  if (sel.dataset.h !== ohtml){ sel.innerHTML = ohtml; sel.dataset.h = ohtml; }
+  sel.value = SA ? SA.srcKey : '__add';
+  $('#sideDel').style.display = SA && SA.kind === 'ref' ? '' : 'none';
+  if (!SA){ $('#sideText').innerHTML = `<div id="sideEmpty">${esc(t('noSide'))}</div>`; $('#sideFindN').textContent = ''; sideMemo = ''; return; }
+  sideHits = findHits(SA.text, findQ);
+  if (findIdx >= sideHits.length) findIdx = 0;
+  const onSide = mapSide === 'side' && mapKey;
+  const memo = [SA.srcKey, SA.cfg, onSide ? mapKey : '', onSide ? mapIdx : '', findQ, findIdx].join('\u0001');
+  $('#sideFindN').textContent = findQ ? (sideHits.length ? `${findIdx + 1} / ${sideHits.length}` : '0') : '';
+  if (memo === sideMemo) return;
+  sideMemo = memo;
+  $('#sideText').innerHTML = buildHTML(SA.text, { sent: SA.sentRanges, rep: SA.repRanges, placed: [], occ: onSide ? mapOcc : [], ov: overOf(SA),
+    hits: sideHits, hitIdx: findIdx, key: mapKey, idx: mapIdx }) + '\n';
+}
+function scrollSideTo(el){
+  if (!el) return;
+  const sc = $('#sideScroll'), r = el.getBoundingClientRect(), cr = sc.getBoundingClientRect();
+  if (r.top < cr.top + 20 || r.bottom > cr.bottom - 20) sc.scrollTop += r.top - cr.top - cr.height / 3;
+}
+function openSide(src){
+  if (src) state.side = src;
+  state.sideOn = true;
+  if (mapSide === 'side') closeMap(true);
+  render(); persist();
+  $('#sideScroll').scrollTop = 0;
+}
+function closeSide(){
+  state.sideOn = false;
+  if (mapSide === 'side') closeMap(true);
+  render(); persist();
+}
+/* where in the side text a click landed */
+function offsetAt(x, y, root){
+  let node, off;
+  if (document.caretPositionFromPoint){ const c = document.caretPositionFromPoint(x, y); if (!c) return -1; node = c.offsetNode; off = c.offset; }
+  else if (document.caretRangeFromPoint){ const r = document.caretRangeFromPoint(x, y); if (!r) return -1; node = r.startContainer; off = r.startOffset; }
+  else return -1;
+  if (!node || !root.contains(node)) return -1;
+  const r = document.createRange(); r.setStart(root, 0); r.setEnd(node, off);
+  return r.toString().length;
 }
 function autosize(){ const y = window.scrollY, x = window.scrollX; ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; if (window.scrollY !== y) window.scrollTo(x, y); }
 
@@ -745,6 +985,9 @@ function updateBars(){
   const wt = state.ai.filter(s => s.waiting).length;
   const wb = $('#waiting'); wb.style.display = wt ? 'inline-block' : 'none'; wb.textContent = t('waiting', wt);
   $('#ignN').textContent = state.ignored.length ? '(' + state.ignored.length + ')' : '';
+  const rb = $('#rwBtn'); rb.textContent = state.rewrite ? t('finishRw') : t('rewrite'); rb.classList.toggle('on', !!state.rewrite);
+  $('#rwTag').style.display = state.rewrite ? 'inline-block' : 'none';
+  $('#sideBtn').classList.toggle('on', state.sideOn);
   caretInfo();
 }
 
@@ -854,7 +1097,11 @@ card.querySelector('.ok').onclick = accept;
 card.querySelector('.ig').onclick = ignore;
 card.querySelector('.x').onclick = hideCard;
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape'){ if (card.style.display !== 'block' && !$$('.modal.on').length && !$$('.pop').some(x => x.style.display === 'block')) closeMap(); hideCard(); closeAll(); }
+  if (e.key === 'Escape'){
+    const other = card.style.display === 'block' || $$('.modal.on').length || $$('.pop').some(x => x.style.display === 'block');
+    if (!other){ if (mapKey) closeMap(); else if (state.sideOn && narrow()) closeSide(); }
+    hideCard(); closeAll();
+  }
   const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
   if (e.getModifierState && e.getModifierState('AltGraph')) return;
   if (card.style.display === 'block' && mod && e.key === 'Enter'){ e.preventDefault(); e.shiftKey ? ignore() : accept(); return; }
@@ -867,7 +1114,7 @@ document.addEventListener('keydown', e => {
     if (mapKey) jumpOcc(mapIdx + dir); else stepSug(dir);
   }
 });
-window.addEventListener('resize', () => { autosize(); const s = current(); if (s) showCard(s); if (mapKey) drawMap(); });
+window.addEventListener('resize', () => { sideMemo = ''; autosize(); const s = current(); if (s) showCard(s); if (mapKey) drawMap(); });
 
 /* next / previous suggestion of any colour */
 function stepSug(dir){
@@ -910,9 +1157,9 @@ function measureChar(){
   sp.textContent = 'x'.repeat(200); document.body.appendChild(sp);
   charW = sp.getBoundingClientRect().width / 200; sp.remove();
 }
-function layoutLines(text){
+function layoutLines(text, width, cw){
   if (!charW) measureChar();
-  const cpl = Math.max(20, Math.floor(ta.clientWidth / (charW || 10)));
+  const cpl = Math.max(20, Math.floor(width / (cw || charW || 10)));
   const lines = []; let off = 0;
   for (const para of text.split('\n')){
     if (!para.length) lines.push({ s: off, len: 0 });
@@ -929,23 +1176,30 @@ function layoutLines(text){
   return { lines, cpl };
 }
 function lineOf(lines, p){ let lo = 0, hi = lines.length - 1; while (lo < hi){ const m = (lo + hi + 1) >> 1; if (lines[m].s <= p) lo = m; else hi = m - 1; } return lo; }
-function openMap(key, p){
-  const changed = key !== mapKey;
-  mapKey = key;
-  const occ = famOcc(key);
+function openMap(key, p, side = 'main'){
+  const changed = key !== mapKey || side !== mapSide;
+  mapKey = key; mapSide = side;
+  const occ = famOcc(key, side === 'side' ? SA : MA);
   const j = occ.findIndex(o => o.s <= p && o.e >= p);
   if (j >= 0) mapIdx = j; else if (changed) mapIdx = 0;
   $('#map').classList.add('on'); document.body.classList.add('mapon');
   render();
 }
-function closeMap(silent){ if (!mapKey) return; mapKey = null; mapOcc = []; $('#map').classList.remove('on'); document.body.classList.remove('mapon'); if (!silent) render(); }
+function closeMap(silent){ if (!mapKey) return; mapKey = null; mapOcc = []; mapSide = 'main'; $('#map').classList.remove('on'); document.body.classList.remove('mapon'); if (!silent) render(); }
 function updateMap(){
   const occ = mapOcc; if (!occ.length) return;
   const lab = labelOf(occ);
   $('#mWord').textContent = lab[0][0];
   const close = occ.filter(o => o.close).length;
-  $('#mCount').innerHTML = `<span class="chip" style="background:rgb(${colorFor(mapKey).join(',')})"></span>${t('inText', occ.length, close)}` +
-    (!mapKey.includes(' ') && FAM.get(mapKey)?.length >= overTh ? ' · <b>' + t('overused') + '</b>' : '');
+  const A = mapSide === 'side' ? SA : MA;
+  const chip = `<span class="chip" style="background:rgb(${colorFor(mapKey).join(',')})"></span>`;
+  const over = !mapKey.includes(' ') && A.FAM.get(mapKey)?.length >= A.overTh ? ' · <b>' + t('overused') + '</b>' : '';
+  if (SA){
+    // with a text on the side, compare both: the one you are in, in bold
+    const part = (name, o, on) => { const x = `${esc(short(name, 26))} ×${o.length} (${t('closeN', o.filter(z => z.close).length)})`; return on ? `<b>${x}</b>` : x; };
+    const mo = mapSide === 'main' ? occ : famOcc(mapKey, MA), so = mapSide === 'side' ? occ : famOcc(mapKey, SA);
+    $('#mCount').innerHTML = chip + part(state.rewrite ? t('mRw') : t('mText'), mo, mapSide === 'main') + '<br>' + part(SA.label, so, mapSide === 'side') + over;
+  } else $('#mCount').innerHTML = chip + t('inText', occ.length, close) + over;
   $('#mMembers').textContent = lab.length > 1 ? lab.map(([w, n]) => `${w} ×${n}`).join(' · ') : '';
   $('#mPos').textContent = `${mapIdx + 1} / ${occ.length}`;
   drawMap();
@@ -953,7 +1207,8 @@ function updateMap(){
 function drawMap(){
   if (!mapKey || !mapOcc.length) return;
   const cv = $('#mCanvas'), box = cv.parentElement;
-  const { lines, cpl } = layoutLines(ta.value);
+  const side = mapSide === 'side' && SA;
+  const { lines, cpl } = side ? layoutLines(SA.text, $('#sideText').clientWidth, charW * 15 / 16.5) : layoutLines(ta.value, ta.clientWidth);
   const W = box.clientWidth - 4, Hav = box.clientHeight;
   const lh = Math.max(1.2, Math.min(6, Hav / Math.max(1, lines.length)));
   const H = Math.ceil(lh * lines.length) + 4;
@@ -963,8 +1218,11 @@ function drawMap(){
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
   const sx = W / cpl;
   // what's on screen now
-  const er = ta.getBoundingClientRect();
-  if (er.height > 0){
+  const er = ta.getBoundingClientRect(), sc = $('#sideScroll');
+  if (side){
+    const t0 = sc.scrollTop / sc.scrollHeight, t1 = (sc.scrollTop + sc.clientHeight) / sc.scrollHeight;
+    g.fillStyle = v('--hover'); g.fillRect(0, t0 * H, W, Math.max(3, (t1 - t0) * H));
+  } else if (er.height > 0){
     const t0 = Math.max(0, 44 - er.top) / er.height, t1 = Math.min(er.height, window.innerHeight - 38 - er.top) / er.height;
     g.fillStyle = v('--hover'); g.fillRect(0, t0 * H, W, Math.max(3, (t1 - t0) * H));
   }
@@ -984,6 +1242,11 @@ function jumpOcc(j){
   if (!mapOcc.length) return;
   mapIdx = (j + mapOcc.length) % mapOcc.length;
   const o = mapOcc[mapIdx];
+  if (mapSide === 'side'){
+    render();
+    scrollSideTo($('#sideText').querySelector(`[data-f="${mapIdx}"]`));
+    drawMap(); return;
+  }
   ta.focus(); ta.setSelectionRange(o.s, o.s);
   render(); caretInfo();
   const el = bd.querySelector(`[data-f="${mapIdx}"]`);
@@ -1002,6 +1265,7 @@ $('#mCanvas').addEventListener('click', e => {
   mapOcc.forEach((o, j) => { const d = Math.abs(o.s - p); if (d < bd2){ bd2 = d; best = j; } });
   jumpOcc(best);
 });
+$('#sideScroll').addEventListener('scroll', () => { if (mapSide !== 'side' || !mapKey) return; cancelAnimationFrame(rafMap); rafMap = requestAnimationFrame(drawMap); }, { passive: true });
 window.addEventListener('scroll', () => { if (!mapKey) return; cancelAnimationFrame(rafMap); rafMap = requestAnimationFrame(drawMap); }, { passive: true });
 
 /* most used words */
@@ -1015,7 +1279,7 @@ $('#words').onclick = e => {
     const lab = labelOf(l.map(i => ({ w: TOK[i].w })));
     const b = document.createElement('button'); b.className = 'item';
     b.innerHTML = `<span><span class="chip" style="background:rgb(${colorFor(k).join(',')})"></span>${esc(lab[0][0])}${lab.length > 1 ? ' <small>+' + (lab.length - 1) + '</small>' : ''}</span><span>${l.length >= overTh ? '● ' : ''}×${l.length}</span>`;
-    b.onclick = () => { closeAll(); mapKey = k; mapIdx = 0; $('#map').classList.add('on'); document.body.classList.add('mapon'); mapOcc = famOcc(k); jumpOcc(0); };
+    b.onclick = () => { closeAll(); mapKey = k; mapSide = 'main'; mapIdx = 0; $('#map').classList.add('on'); document.body.classList.add('mapon'); mapOcc = famOcc(k); jumpOcc(0); };
     pop.appendChild(b);
   });
   closeAll(); pop.style.display = 'block';
@@ -1038,10 +1302,10 @@ function transformScope(fn, lineBased){
 }
 $('#fixDialogue').onclick = () => transformScope(t => t.replace(/^([ \t]*)[-–—] ?(?=\S)/gm, '$1—'), true);
 $('#fixQuotes').onclick = () => transformScope(t => {
-  const [o, c] = L() === 'es' ? ['«','»'] : ['“','”'];
+  const [o, c] = mainLang() === 'es' ? ['«','»'] : ['“','”'];
   // opening quote: at the start, or after a space or opening punctuation; otherwise closing
   t = t.replace(/"/g, (q, i, all) => /^$|[\s(\[{—–«“¿¡]/.test(i ? all[i-1] : '') ? o : c);
-  if (L() === 'en') t = t.replace(/(\p{L})'(\p{L})/gu, '$1’$2');
+  if (mainLang() === 'en') t = t.replace(/(\p{L})'(\p{L})/gu, '$1’$2');
   return t;
 });
 
@@ -1083,6 +1347,7 @@ async function copyText(t){
 $('#copyPrompt').onclick = async e => {
   e.stopPropagation();
   if (!ta.value.trim()){ toast(t('needText')); return; }
+  if (state.original !== null && state.original !== ta.value) addVersion(state.original, 'rOrig');
   state.original = ta.value; persist();
   const ok = await copyText(buildPrompt());
   showAIMenu(ok);
@@ -1171,12 +1436,171 @@ $('#applyPaste').onclick = () => {
   toast((added === 1 ? t('loaded1') : t('loaded', added)) + (wt ? t('wtN', wt) : '') + (un ? t('unN', un) : '') + (skipped ? t('skN', skipped) : ''));
 };
 
-/* original */
-$('#showOrig').onclick = () => {
-  if (state.original === null){ toast(t('noOrig')); return; }
-  $('#origText').textContent = state.original; openModal('#origModal');
+/* ---------- versions ---------- */
+function addVersion(text, reason){
+  if (!text || !text.trim()) return;
+  if (state.history.some(h => h.text === text)) return;   // already saved
+  state.vn++;
+  state.history.push({ id: state.vn, v: state.vn, at: new Date().toISOString(), reason, text });
+}
+const stripAI = l => (l || []).map(({ find, replace, type, severity, note, before }) => ({ find, replace, type, severity, note, before }));
+/* a picture of what an action changes, so the toast can undo it */
+function snap(){ return JSON.stringify({ text: ta.value, rewrite: state.rewrite, ai: stripAI(state.ai), side: state.side, sideOn: state.sideOn }); }
+function unsnap(sv){
+  const d = JSON.parse(sv);
+  ta.value = d.text; state.rewrite = d.rewrite; state.side = d.side; state.sideOn = d.sideOn;
+  state.ai = d.ai.map(x => ({ ...x, id: uid++ }));
+  if (state.rewrite) state.rewrite.ai = (state.rewrite.ai || []).map(x => ({ ...x, id: uid++ }));
+  activeId = null; card.style.display = 'none'; closeMap(true); closeAll();
+  render(); persist(); window.scrollTo(0, 0);
+}
+const wc = x => { const n = (x.match(WORD_RE) || []).length; return n + ' ' + (n === 1 ? t('word') : t('words')); };
+function restoreText(text, label){
+  const sv = snap();
+  if (ta.value !== text) addVersion(ta.value, 'rReplaced');
+  ta.value = text; state.ai = [];
+  activeId = null; card.style.display = 'none'; closeMap(true); closeAll();
+  render(); persist(); window.scrollTo(0, 0);
+  toast(t('restored', label), [t('undo'), () => unsnap(sv)]);
+}
+function openVersions(){
+  const list = $('#verList'); list.innerHTML = '';
+  const row = (title, sub, btns) => {
+    const d = document.createElement('div'); d.className = 'it';
+    d.innerHTML = `<div>${esc(title)}<br><small>${esc(sub)}</small></div>`;
+    const g = document.createElement('div'); g.className = 'vbtns';
+    btns.forEach(([lab, fn]) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = lab; b.onclick = fn; g.appendChild(b); });
+    d.appendChild(g); list.appendChild(d);
+  };
+  row(state.rewrite ? t('mRw') : t('vCurrent'), wc(ta.value), []);
+  if (state.rewrite) row(t('sBefore'), fmtDate(state.rewrite.at) + ' · ' + wc(state.rewrite.before),
+    [[t('view'), () => { closeAll(); openSide({ kind: 'before' }); }]]);
+  if (state.original !== null) row(t('vOrig'), wc(state.original),
+    [[t('view'), () => { closeAll(); openSide({ kind: 'orig' }); }], [t('restoreB'), () => restoreText(state.original, t('sOrig'))]]);
+  const hs = [...state.history].reverse();
+  if (!hs.length){ const m = document.createElement('div'); m.className = 'msg'; m.textContent = t('noVers'); list.appendChild(m); }
+  hs.forEach(h => row(`v${h.v} · ${t(h.reason)}`, fmtDate(h.at) + ' · ' + wc(h.text), [
+    [t('view'), () => { closeAll(); openSide({ kind: 'ver', id: h.id }); }],
+    [t('restoreB'), () => restoreText(h.text, 'v' + h.v)],
+    [t('del'), () => {
+      if (!confirm(t('cDelVer', 'v' + h.v))) return;
+      state.history = state.history.filter(x => x.id !== h.id);
+      render(); persist(); openVersions();
+    }]
+  ]));
+  openModal('#verModal');
+}
+$('#showVers').onclick = openVersions;
+
+/* ---------- rewrite mode ---------- */
+$('#rwBtn').onclick = () => {
+  if (state.rewrite) return endRewrite();
+  if (!ta.value.trim()){ toast(t('needText')); return; }
+  openModal('#rwStartModal');
 };
-$('#restoreOrig').onclick = () => { if (!confirm(t('cRestore'))) return; replaceRange(0, ta.value.length, state.original); closeAll(); afterEdit(true); };
+$('#rwTag').onclick = () => endRewrite();
+$('#rwStartGo').onclick = () => {
+  closeAll();
+  const sv = snap();
+  addVersion(ta.value, 'rBefore');
+  state.rewrite = { before: ta.value, at: new Date().toISOString(), ai: state.ai };
+  state.ai = []; activeId = null; card.style.display = 'none';
+  ta.value = '';
+  state.side = { kind: 'before' }; state.sideOn = !narrow();   // on a phone the old text waits behind "side text"
+  closeMap(true); render(); persist(); window.scrollTo(0, 0); $('#sideScroll').scrollTop = 0; ta.focus();
+  toast(t('rwStarted'), [t('undo'), () => unsnap(sv)]);
+};
+function endRewrite(){
+  if (!state.rewrite) return;
+  if (!ta.value.trim()) return finishRewrite(false);   // nothing written yet: nothing to lose
+  openModal('#rwEndModal');
+}
+/* keep = true: keep the new text; false: go back to the text before the rewrite */
+function finishRewrite(keep){
+  closeAll();
+  const sv = snap(), empty = !ta.value.trim();
+  if (!keep){
+    if (!empty) addVersion(ta.value, 'rDiscard');
+    ta.value = state.rewrite.before;
+    state.ai = state.rewrite.ai || [];
+  }
+  state.rewrite = null;
+  if (state.side?.kind === 'before'){ state.side = null; if (!state.refs.length) state.sideOn = false; }
+  activeId = null; card.style.display = 'none'; closeMap(true);
+  render(); persist(); window.scrollTo(0, 0);
+  toast(keep ? t('rwKept') : empty ? t('rwEmptyBack') : t('rwBack'), [t('undo'), () => unsnap(sv)]);
+}
+$('#rwKeep').onclick = () => finishRewrite(true);
+$('#rwBack').onclick = () => finishRewrite(false);
+
+/* ---------- side panel: buttons, references, search ---------- */
+$('#sideBtn').onclick = () => {
+  if (state.sideOn){ closeSide(); return; }
+  // a word selected in the editor is searched in the side text
+  const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim();
+  if (sel && sel.length < 40 && !sel.includes('\n')){ findQ = sel; findIdx = 0; $('#sideFind').value = sel; }
+  if (!sideOptions().length){ openRefModal(); return; }
+  openSide();
+  if (findQ) scrollSideTo($('#sideText .hit.cur'));
+};
+$('#sideClose').onclick = closeSide;
+$('#sideAdd').onclick = () => openRefModal();
+$('#sideSel').onchange = e => {
+  const v = e.target.value;
+  if (v === '__add'){ e.target.value = SA ? SA.srcKey : '__add'; openRefModal(); return; }
+  const [kind, id] = v.split(':');
+  openSide({ kind, id: kind === 'ver' ? +id : id });
+};
+$('#sideDel').onclick = () => {
+  if (!SA || SA.kind !== 'ref') return;
+  const id = state.side.id, r = state.refs.find(x => x.id === id); if (!r) return;
+  if (!confirm(t('cDelRef', r.name))) return;
+  state.refs = state.refs.filter(x => x.id !== id); state.side = null;
+  if (mapSide === 'side') closeMap(true);
+  render(); persist();
+};
+$('#sideText').addEventListener('click', e => {
+  if (!SA) return;
+  const s = window.getSelection(); if (s && !s.isCollapsed) return;
+  const p = offsetAt(e.clientX, e.clientY, $('#sideText')); if (p < 0) return;
+  if (card.style.display === 'block') hideCard();
+  const k = keyAt(p, SA);
+  if (k) openMap(k, p, 'side'); else if (mapSide === 'side') closeMap();
+});
+$('#sideFind').addEventListener('input', e => { findQ = e.target.value; findIdx = 0; renderSide(); scrollSideTo($('#sideText .hit.cur')); });
+$('#sideFind').addEventListener('keydown', e => {
+  if (e.key === 'Enter'){
+    e.preventDefault(); if (!sideHits.length) return;
+    findIdx = (findIdx + (e.shiftKey ? -1 : 1) + sideHits.length) % sideHits.length;
+    renderSide(); scrollSideTo($('#sideText .hit.cur'));
+  } else if (e.key === 'Escape' && findQ){ e.stopPropagation(); e.target.value = ''; findQ = ''; renderSide(); }
+});
+
+function openRefModal(){
+  $('#refName').value = ''; $('#refText').value = ''; $('#refMsg').textContent = '';
+  openModal('#refModal'); setTimeout(() => $('#refText').focus(), 30);
+}
+function readRef(f){
+  const r = new FileReader();
+  r.onload = () => {
+    const tx = String(r.result).replace(/\r\n?/g, '\n').replace(/\n*<!--\s*proofrender[\s\S]*?-->\s*$/, '');
+    $('#refText').value = tx;
+    if (!$('#refName').value.trim()) $('#refName').value = f.name.replace(/\.(md|txt)$/i, '');
+  };
+  r.readAsText(f, 'utf-8');
+}
+$('#refOpen').onclick = () => $('#refFile').click();
+$('#refFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) readRef(f); };
+$('#refAdd').onclick = () => {
+  const tx = $('#refText').value;
+  if (!tx.trim()){ $('#refMsg').textContent = t('refEmpty'); return; }
+  const name = $('#refName').value.trim() || (tx.match(WORD_RE) || []).slice(0, 4).join(' ') || t('reference');
+  const id = 'r' + Date.now().toString(36);
+  state.refs.push({ id, name, text: tx });
+  closeAll(); findQ = ''; $('#sideFind').value = '';
+  openSide({ kind: 'ref', id });
+  toast(t('refAdded', short(name, 40)));
+};
 
 /* unplaced */
 $('#unplacedBtn').onclick = () => {
@@ -1206,12 +1630,14 @@ document.addEventListener('click', () => $$('.pop').forEach(p => p.style.display
 /* settings */
 function syncSettings(){
   $$('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.l === state.lang));
+  $$('#tlangSeg button').forEach(b => b.classList.toggle('on', b.dataset.l === state.textLang));
   $('#longN').value = state.longN; $('#repN').value = state.repN;
   $('#showAI').checked = state.show.ai; $('#showRules').checked = state.show.rules;
   $('#showRep').checked = state.show.rep; $('#showLong').checked = state.show.long; $('#showOver').checked = state.show.over;
   applyI18n();
 }
-$$('#langSeg button').forEach(b => b.onclick = () => { state.lang = b.dataset.l; closeMap(true); syncSettings(); render(); persist(); });
+$$('#langSeg button').forEach(b => b.onclick = () => { state.lang = b.dataset.l; syncSettings(); render(); persist(); });
+$$('#tlangSeg button').forEach(b => b.onclick = () => { state.textLang = b.dataset.l; closeMap(true); syncSettings(); render(); persist(); });
 $('#longN').onchange = e => { state.longN = Math.max(5, +e.target.value || 30); render(); persist(); };
 $('#repN').onchange = e => { state.repN = Math.max(5, +e.target.value || 50); render(); persist(); };
 [['#showAI','ai'],['#showRules','rules'],['#showRep','rep'],['#showLong','long'],['#showOver','over']].forEach(([s,k]) =>
@@ -1219,7 +1645,9 @@ $('#repN').onchange = e => { state.repN = Math.max(5, +e.target.value || 50); re
 $('#clearIgnored').onclick = () => { if (!state.ignored.length) return; if (!confirm(t('cClearIgn'))) return; state.ignored = []; render(); persist(); toast(t('ignCleared')); };
 $('#newDoc').onclick = () => {
   if (ta.value.trim() && !confirm(t('cNew'))) return;
-  ta.value = ''; state.ai = []; state.ignored = []; state.original = null; closeMap(true); closeAll(); hideCard(); render(); persist();
+  ta.value = ''; state.ai = []; state.ignored = []; state.original = null; state.history = []; state.vn = 0; state.rewrite = null;
+  if (state.side?.kind !== 'ref') state.side = null;
+  closeMap(true); closeAll(); hideCard(); render(); persist();
 };
 
 /* theme */
@@ -1237,7 +1665,8 @@ function download(kind){
   if (kind === 'session'){
     const data = { app: 'ProofRender', version: 1, saved: new Date().toISOString(), lang: state.lang, longN: state.longN, repN: state.repN,
       show: state.show, original: state.original, ignored: state.ignored,
-      suggestions: state.ai.map(({ find, replace, type, severity, note, before }) => ({ find, replace, type, severity, note, before })) };
+      suggestions: stripAI(state.ai), textLang: state.textLang, history: state.history, vn: state.vn,
+      rewrite: state.rewrite ? { before: state.rewrite.before, at: state.rewrite.at, ai: stripAI(state.rewrite.ai) } : null };
     content = ta.value + '\n\n<!-- proofrender\n' + JSON.stringify(data, null, 1).replace(/>/g, '\\u003e') + '\n-->\n';
     name = baseName() + ' session.md';
   } else { content = ta.value; name = baseName() + '.' + kind; }
@@ -1255,7 +1684,8 @@ function loadFile(f){
     let text = String(r.result).replace(/\r\n?/g, '\n');
     if (ta.value.trim() && !confirm(t('cReplace', f.name))) return;
     const m = text.match(/\n*<!--\s*proofrender\s*([\s\S]*?)-->\s*$/);
-    state.ai = []; state.original = null; state.ignored = [];
+    state.ai = []; state.original = null; state.ignored = []; state.history = []; state.vn = 0; state.rewrite = null;
+    if (state.side?.kind !== 'ref') state.side = null;
     let damaged = false;
     if (m){
       try {
@@ -1265,6 +1695,13 @@ function loadFile(f){
         if (d.show) Object.assign(state.show, d.show);
         state.original = d.original ?? null; state.ignored = d.ignored || [];
         state.ai = (d.suggestions || []).map(s => ({ ...s, id: uid++ }));
+        if (d.textLang) state.textLang = d.textLang;
+        state.history = Array.isArray(d.history) ? d.history : [];
+        state.vn = d.vn || state.history.reduce((m, h) => Math.max(m, h.v || 0), 0);
+        if (d.rewrite && typeof d.rewrite.before === 'string'){
+          state.rewrite = { before: d.rewrite.before, at: d.rewrite.at || new Date().toISOString(), ai: (d.rewrite.ai || []).map(s => ({ ...s, id: uid++ })) };
+          state.side = { kind: 'before' }; state.sideOn = !narrow();
+        }
       } catch(err){ damaged = true; }
     }
     ta.value = text; closeMap(true); hideCard(); syncSettings(); render(); persist(); window.scrollTo(0, 0);
@@ -1276,14 +1713,20 @@ let dragN = 0;
 window.addEventListener('dragenter', e => { if (e.dataTransfer?.types?.includes('Files')){ dragN++; $('#drop').style.display = 'block'; } });
 window.addEventListener('dragleave', () => { if (--dragN <= 0){ dragN = 0; $('#drop').style.display = 'none'; } });
 window.addEventListener('dragover', e => e.preventDefault());
-window.addEventListener('drop', e => { e.preventDefault(); dragN = 0; $('#drop').style.display = 'none'; const f = e.dataTransfer.files[0]; if (f) loadFile(f); });
+window.addEventListener('drop', e => { e.preventDefault(); dragN = 0; $('#drop').style.display = 'none'; const f = e.dataTransfer.files[0]; if (!f) return; if ($('#refModal').classList.contains('on')) readRef(f); else loadFile(f); });
 
 /* toast */
 let tt = null;
-function toast(s){ const t = $('#toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
+function toast(s, act){
+  const el = $('#toast'); el.textContent = s;
+  el.classList.toggle('act', !!act);
+  if (act){ const b = document.createElement('button'); b.textContent = act[0]; b.onclick = () => { el.classList.remove('on', 'act'); clearTimeout(tt); act[1](); }; el.appendChild(b); }
+  el.classList.add('on'); clearTimeout(tt);
+  tt = setTimeout(() => el.classList.remove('on', 'act'), act ? 7000 : 2200);
+}
 
 /* start */
-restore(); applyTheme(); syncSettings(); render();
+restore(); if (narrow()) state.sideOn = false; applyTheme(); syncSettings(); render();
 if (document.fonts) document.fonts.ready.then(() => { charW = 0; autosize(); if (mapKey) drawMap(); });
 ta.focus();
 })();
