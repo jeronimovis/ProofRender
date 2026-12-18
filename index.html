@@ -222,7 +222,7 @@ body.mapon{--mapW:250px}
     <button id="fixQuotes" data-tt="tQuotes" data-t="quotes"></button>
   </div>
   <div class="grp">
-    <button id="rwBtn" data-tt="tRewrite"></button>
+    <button id="newDoc" data-tt="tNewDoc" data-t="newDocTop"></button>
     <button id="sideBtn" data-tt="tSide" data-t="side"></button>
     <span class="sep"></span>
     <button id="copyPrompt" data-tt="tCopy" data-t="copyPrompt"></button>
@@ -292,7 +292,7 @@ body.mapon{--mapW:250px}
   <div class="row"><label data-t="sOver"></label><input type="checkbox" id="showOver"></div>
   <hr>
   <button class="item" id="clearIgnored"><span data-t="clearIgn"></span> <small id="ignN"></small></button>
-  <button class="item" id="newDoc" data-t="newDoc"></button>
+  <button class="item" id="rwBtn" data-tt="tRewrite"></button>
 </div>
 
 <aside id="map">
@@ -394,7 +394,7 @@ const T = {
   cClearIgn:'Forget all ignored suggestions?', ignCleared:'Ignored list cleared',
   cNew:'Start a new document? Download the session first if you want to keep it.', downloaded:'Downloaded {0}',
   cReplace:'Replace the current text with “{0}”?', damaged:'Session data was damaged — loaded the text only', opened:'Opened {0}',
-  sTextLang:'Text language', rewrite:'rewrite', finishRw:'finish rewrite', tRewrite:'Start from a blank page, with your current text on the side',
+  sTextLang:'Text language', rewrite:'Rewrite', finishRw:'Finish rewrite', newDocTop:'new document', tNewDoc:'Empty the editor and start a new document', tRewrite:'Start from a blank page, with your current text on the side',
   rewriting:'● rewriting', tRwTag:'Rewrite mode is on — click to finish', side:'side text', tSide:'Show a text next to the editor: a reference, the text before the rewrite, or an older version',
   versions:'versions', tVers:'Original, earlier versions and discarded texts',
   rwTitle:'Rewrite mode', rwExplain1:'Your current text moves to the side as a read-only text, and you start on a blank page.',
@@ -439,7 +439,7 @@ const T = {
   cClearIgn:'¿Olvidar todas las sugerencias ignoradas?', ignCleared:'Lista de ignoradas vaciada',
   cNew:'¿Empezar un documento nuevo? Si querés conservar este, descargá la sesión primero.', downloaded:'Descargado: {0}',
   cReplace:'¿Reemplazar el texto actual por «{0}»?', damaged:'Los datos de la sesión estaban dañados — cargué solo el texto', opened:'Abierto: {0}',
-  sTextLang:'Idioma del texto', rewrite:'reescribir', finishRw:'terminar reescritura', tRewrite:'Empezar en una página en blanco, con tu texto actual al lado',
+  sTextLang:'Idioma del texto', rewrite:'Reescribir', finishRw:'Terminar reescritura', newDocTop:'documento nuevo', tNewDoc:'Vaciar el editor y empezar un documento nuevo', tRewrite:'Empezar en una página en blanco, con tu texto actual al lado',
   rewriting:'● reescribiendo', tRwTag:'El modo reescritura está activo — clic para terminar', side:'texto al lado', tSide:'Mostrar un texto al lado del editor: una referencia, el texto antes de reescribir o una versión anterior',
   versions:'versiones', tVers:'Original, versiones anteriores y textos descartados',
   rwTitle:'Modo reescritura', rwExplain1:'Tu texto actual pasa al costado, como texto de solo lectura, y empezás en una página en blanco.',
@@ -1666,6 +1666,7 @@ function download(kind){
     const data = { app: 'ProofRender', version: 1, saved: new Date().toISOString(), lang: state.lang, longN: state.longN, repN: state.repN,
       show: state.show, original: state.original, ignored: state.ignored,
       suggestions: stripAI(state.ai), textLang: state.textLang, history: state.history, vn: state.vn,
+      refs: state.refs.map(({ id, name, text }) => ({ id, name, text })),
       rewrite: state.rewrite ? { before: state.rewrite.before, at: state.rewrite.at, ai: stripAI(state.rewrite.ai) } : null };
     content = ta.value + '\n\n<!-- proofrender\n' + JSON.stringify(data, null, 1).replace(/>/g, '\\u003e') + '\n-->\n';
     name = baseName() + ' session.md';
@@ -1696,6 +1697,12 @@ function loadFile(f){
         state.original = d.original ?? null; state.ignored = d.ignored || [];
         state.ai = (d.suggestions || []).map(s => ({ ...s, id: uid++ }));
         if (d.textLang) state.textLang = d.textLang;
+        // references from the session join the ones already here (same text = same reference)
+        if (Array.isArray(d.refs)) d.refs.forEach(r => {
+          if (!r || typeof r.text !== 'string' || state.refs.some(x => x.text === r.text)) return;
+          let id = String(r.id || 'r' + Date.now().toString(36)); while (state.refs.some(x => x.id === id)) id += 'x';
+          state.refs.push({ id, name: String(r.name || t('reference')), text: r.text });
+        });
         state.history = Array.isArray(d.history) ? d.history : [];
         state.vn = d.vn || state.history.reduce((m, h) => Math.max(m, h.v || 0), 0);
         if (d.rewrite && typeof d.rewrite.before === 'string'){
