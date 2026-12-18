@@ -122,6 +122,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .ulist .it div{line-height:1.55}
 .ulist .it small{color:var(--dim)}
 .msg{color:var(--dim);margin-top:10px;min-height:1em}
+.keep{margin-right:auto;display:flex;align-items:center;gap:7px;color:var(--dim);cursor:pointer}
+.keep input{accent-color:var(--fg)}
 
 /* repetition map */
 #map{position:fixed;right:18px;top:60px;bottom:52px;width:210px;display:none;flex-direction:column;background:var(--bg);
@@ -258,7 +260,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 <div class="modal" id="pasteModal"><div class="box">
   <div class="hd"><span data-t="pasteTitle"></span><button class="x btn" data-close>×</button></div>
   <div class="bd"><textarea id="pasteArea" placeholder='[{"find": "...", "replace": "...", ...}]'></textarea><div class="msg" id="pasteMsg"></div></div>
-  <div class="ft"><button class="btn" data-close data-t="cancel"></button><button class="btn pri" id="applyPaste" data-t="apply"></button></div>
+  <div class="ft"><label class="keep"><input type="checkbox" id="keepOld"> <span data-t="keepOld"></span></label><button class="btn" data-close data-t="cancel"></button><button class="btn pri" id="applyPaste" data-t="apply"></button></div>
 </div></div>
 
 <div class="modal" id="origModal"><div class="box">
@@ -299,7 +301,7 @@ const T = {
   aiPick:'Prompt copied. Paste it into:', aiFail:'Could not copy the prompt.', tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
   language:'Language', auto:'Auto', longFrom:'Long sentence from', repRange:'Repetition range', wordsU:'words',
   sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words',
-  clearIgn:'Clear ignored list', newDoc:'New document', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply',
+  clearIgn:'Clear ignored list', newDoc:'New document', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions',
   origTitle:'Original text', restore:'Restore original', unplacedTitle:"Couldn't place these", discardAll:'Discard all', discard:'Discard',
   unsaved:'Unsaved', saved:'Saved in this browser', word:'word', words:'words', unplaced:'{0} unplaced', waiting:'+{0} waiting',
   famStatus:'“{0}”{1} ×{2} in text, {3} close', family:' family', inText:'{0} in text · {1} close', overused:'overused',
@@ -327,7 +329,7 @@ const T = {
   aiPick:'Prompt copiado. Pegalo en:', aiFail:'No se pudo copiar el prompt.', tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
   language:'Idioma', auto:'Auto', longFrom:'Oración larga desde', repRange:'Rango de repetición', wordsU:'palabras',
   sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas',
-  clearIgn:'Vaciar lista de ignoradas', newDoc:'Documento nuevo', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar',
+  clearIgn:'Vaciar lista de ignoradas', newDoc:'Documento nuevo', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales',
   origTitle:'Texto original', restore:'Restaurar original', unplacedTitle:'No se pudieron ubicar', discardAll:'Descartar todas', discard:'Descartar',
   unsaved:'Sin guardar', saved:'Guardado en este navegador', word:'palabra', words:'palabras', unplaced:'{0} sin ubicar', waiting:'+{0} en espera',
   famStatus:'«{0}»{1} ×{2} en el texto, {3} cerca', family:' (familia)', inText:'{0} en el texto · {1} cerca', overused:'sobreusada',
@@ -1055,7 +1057,7 @@ function showAIMenu(ok){
   pop.style.display = 'block';
   pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - pop.offsetWidth - 8)) + 'px';
 }
-$('#pasteResult').onclick = () => { $('#pasteArea').value = ''; $('#pasteMsg').textContent = ''; openModal('#pasteModal'); setTimeout(() => $('#pasteArea').focus(), 30); };
+$('#pasteResult').onclick = () => { $('#pasteArea').value = ''; $('#pasteMsg').textContent = ''; $('#keepOld').checked = false; openModal('#pasteModal'); setTimeout(() => $('#pasteArea').focus(), 30); };
 function parseAI(raw){
   let j = raw.trim().replace(/^```(?:json)?/i, '').replace(/```$/,'').trim();
   const a = j.indexOf('['), b = j.lastIndexOf(']');
@@ -1092,6 +1094,8 @@ $('#applyPaste').onclick = () => {
   try { items = parseAI($('#pasteArea').value); }
   catch(e){ $('#pasteMsg').textContent = t('cantRead') + e.message; return; }
   if (!Array.isArray(items)){ $('#pasteMsg').textContent = t('notList'); return; }
+  // a new answer replaces the pending suggestions, unless the box is ticked (e.g. a long text corrected in parts)
+  if (!$('#keepOld').checked){ state.ai = []; hideCard(); }
   const text = ta.value; const taken = [];
   let added = 0, skipped = 0;
   const sevOf = (sev, type) => ['error','punct','style'].includes(sev) ? sev :
