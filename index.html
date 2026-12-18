@@ -147,6 +147,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #freqPop .hd2{padding:10px 14px 6px;color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em}
 #freqPop button.item{display:flex;justify-content:space-between;gap:14px}
 #freqPop button.item span:last-child{color:var(--dim)}
+#aiPop{top:44px;bottom:auto;min-width:200px}
+#aiPop .hd2{padding:10px 14px 6px;color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em}
+#aiPop .item{display:flex !important;justify-content:space-between;gap:14px}
+#aiPop .item span:last-child{color:var(--dim)}
+@media (max-width:1240px) and (min-width:721px){
+  body.mapon .page{margin-left:max(0px,calc((100vw - 250px - 740px) / 2));margin-right:250px}
+}
 #toast{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);background:var(--fg);color:var(--bg);font-size:12px;
   padding:8px 14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
@@ -246,6 +253,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 </aside>
 
 <div class="pop" id="freqPop"></div>
+<div class="pop" id="aiPop"></div>
 
 <div class="modal" id="pasteModal"><div class="box">
   <div class="hd"><span data-t="pasteTitle"></span><button class="x btn" data-close>×</button></div>
@@ -282,26 +290,26 @@ const T = {
   tRaya:'Raya (dialogue dash)', tAngle:'Angle quotes', tCurly:'Curly quotes', tEll:'Ellipsis', tQ:'Question marks', tEx:'Exclamation marks',
   dialogue:'dialogue', tDialogue:'Turn hyphens at line start into rayas (selection, or whole text)',
   quotes:'quotes', tQuotes:'Turn straight quotes into « » or “ ” (selection, or whole text)',
-  copyPrompt:'copy prompt', tCopy:'Copy the prompt with your text, to paste into an AI',
-  pasteResult:'paste result', pasteTitle:"Paste the AI's answer", original:'original', tOrig:'See the text as it was when you copied the prompt',
+  copyPrompt:'copy for corrections', tCopy:'Copy the prompt with your text, to paste into an AI',
+  pasteResult:'paste AI result', pasteTitle:"Paste the AI's answer", original:'original', tOrig:'See the text as it was when you copied the prompt',
   placeholder:'Write or paste your text here.', close:'Close', closeEsc:'Close (Esc)', accept:'Accept', ignore:'Ignore',
   tOpen:'Open .txt / .md / session', tDownload:'Download', tSettings:'Settings', tTheme:'Light / dark', tHelp:'Help (reference)',
   tWaiting:'Suggestions on the same words as another one. They appear once you accept or ignore that one.',
   tUnplaced:"Suggestions that couldn't be placed in the text", tErr:'Errors — click for next', tPunct:'Punctuation & typography — click for next',
-  tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
+  aiPick:'Prompt copied. Paste it into:', aiFail:'Could not copy the prompt.', tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
   language:'Language', auto:'Auto', longFrom:'Long sentence from', repRange:'Repetition range', wordsU:'words',
   sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words',
   clearIgn:'Clear ignored list', newDoc:'New document', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply',
   origTitle:'Original text', restore:'Restore original', unplacedTitle:"Couldn't place these", discardAll:'Discard all', discard:'Discard',
   unsaved:'Unsaved', saved:'Saved in this browser', word:'word', words:'words', unplaced:'{0} unplaced', waiting:'+{0} waiting',
   famStatus:'“{0}”{1} ×{2} in text, {3} close', family:' family', inText:'{0} in text · {1} close', overused:'overused',
-  error:'Error', punct:'Punctuation', style:'Style', rule:'rule', del:'(delete)',
+  error:'Error', punct:'Punctuation', style:'Style', rule:'rule',
   mostUsed:'Most used · overused from {0}', noRep:'No repeated words yet',
   nothingHere:'Nothing here', nothingChange:'Nothing to change', done:'Done', needText:'Write or paste some text first',
   copied:'Prompt copied — paste it into your AI', noCopy:'Could not copy', noList:'No JSON list found.',
   cantRead:'Could not read that answer: ', notList:'The answer is not a list.',
   loaded:'{0} suggestions loaded', loaded1:'1 suggestion loaded', wtN:' · {0} waiting', unN:' · {0} unplaced', skN:' · {0} skipped',
-  noOrig:'No original yet — it is saved when you copy the prompt', cRestore:'Replace the current text with the original?',
+  noOrig:'No original yet — it is saved when you click copy for corrections', cRestore:'Replace the current text with the original?',
   cClearIgn:'Forget all ignored suggestions?', ignCleared:'Ignored list cleared',
   cNew:'Start a new document? Download the session first if you want to keep it.', downloaded:'Downloaded {0}',
   cReplace:'Replace the current text with “{0}”?', damaged:'Session data was damaged — loaded the text only', opened:'Opened {0}'
@@ -310,26 +318,26 @@ const T = {
   tRaya:'Raya (diálogo)', tAngle:'Comillas angulares', tCurly:'Comillas inglesas', tEll:'Puntos suspensivos', tQ:'Signos de pregunta', tEx:'Signos de exclamación',
   dialogue:'diálogo', tDialogue:'Cambiar guiones al principio de línea por rayas (selección o todo el texto)',
   quotes:'comillas', tQuotes:'Cambiar comillas rectas por « » o “ ” (selección o todo el texto)',
-  copyPrompt:'copiar prompt', tCopy:'Copiar el prompt con tu texto, para pegarlo en una IA',
-  pasteResult:'pegar resultado', pasteTitle:'Pegá la respuesta de la IA', original:'original', tOrig:'Ver el texto como estaba cuando copiaste el prompt',
+  copyPrompt:'copiar para corregir', tCopy:'Copiar el prompt con tu texto, para pegarlo en una IA',
+  pasteResult:'pegar resultado de IA', pasteTitle:'Pegá la respuesta de la IA', original:'original', tOrig:'Ver el texto como estaba cuando copiaste el prompt',
   placeholder:'Escribí o pegá tu texto acá.', close:'Cerrar', closeEsc:'Cerrar (Esc)', accept:'Aceptar', ignore:'Ignorar',
   tOpen:'Abrir .txt / .md / sesión', tDownload:'Descargar', tSettings:'Ajustes', tTheme:'Claro / oscuro', tHelp:'Ayuda (referencia)',
   tWaiting:'Sugerencias sobre las mismas palabras que otra. Aparecen cuando aceptás o ignorás esa.',
   tUnplaced:'Sugerencias que no se pudieron ubicar en el texto', tErr:'Errores — clic para el siguiente', tPunct:'Puntuación y tipografía — clic para el siguiente',
-  tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
+  aiPick:'Prompt copiado. Pegalo en:', aiFail:'No se pudo copiar el prompt.', tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
   language:'Idioma', auto:'Auto', longFrom:'Oración larga desde', repRange:'Rango de repetición', wordsU:'palabras',
   sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas',
   clearIgn:'Vaciar lista de ignoradas', newDoc:'Documento nuevo', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar',
   origTitle:'Texto original', restore:'Restaurar original', unplacedTitle:'No se pudieron ubicar', discardAll:'Descartar todas', discard:'Descartar',
   unsaved:'Sin guardar', saved:'Guardado en este navegador', word:'palabra', words:'palabras', unplaced:'{0} sin ubicar', waiting:'+{0} en espera',
   famStatus:'«{0}»{1} ×{2} en el texto, {3} cerca', family:' (familia)', inText:'{0} en el texto · {1} cerca', overused:'sobreusada',
-  error:'Error', punct:'Puntuación', style:'Estilo', rule:'regla', del:'(borrar)',
+  error:'Error', punct:'Puntuación', style:'Estilo', rule:'regla',
   mostUsed:'Más usadas · sobreusada desde {0}', noRep:'Todavía no hay palabras repetidas',
   nothingHere:'No hay nada acá', nothingChange:'No hay nada para cambiar', done:'Listo', needText:'Primero escribí o pegá un texto',
   copied:'Prompt copiado — pegalo en tu IA', noCopy:'No se pudo copiar', noList:'No encontré una lista JSON.',
   cantRead:'No pude leer esa respuesta: ', notList:'La respuesta no es una lista.',
   loaded:'{0} sugerencias cargadas', loaded1:'1 sugerencia cargada', wtN:' · {0} en espera', unN:' · {0} sin ubicar', skN:' · {0} salteadas',
-  noOrig:'Todavía no hay original — se guarda cuando copiás el prompt', cRestore:'¿Reemplazar el texto actual por el original?',
+  noOrig:'Todavía no hay original — se guarda cuando usás copiar para corregir', cRestore:'¿Reemplazar el texto actual por el original?',
   cClearIgn:'¿Olvidar todas las sugerencias ignoradas?', ignCleared:'Lista de ignoradas vaciada',
   cNew:'¿Empezar un documento nuevo? Si querés conservar este, descargá la sesión primero.', downloaded:'Descargado: {0}',
   cReplace:'¿Reemplazar el texto actual por «{0}»?', damaged:'Los datos de la sesión estaban dañados — cargué solo el texto', opened:'Abierto: {0}'
@@ -397,6 +405,7 @@ const ES1 = [
   [['logías','logía'], 'log'], [['uciones','ución'], 'u'], [['encias','encia'], 'ente'],
   [['amente','mente'], ''], [['idades','idad'], ''], [byLen('ivas ivos iva ivo'.split(' ')), '']
 ];
+const ES0 = byLen('selas selos sela selo las les los nos me se la le lo'.split(' '));
 const ES2a = byLen('ya ye yan yen yeron yendo yo yó yas yes yais yamos'.split(' '));
 const ES2b = byLen(('arían arías arán arás aríais aría aréis aríamos aremos ará aré erían erías erán erás eríais ería eréis eríamos eremos erá eré '+
   'irían irías irán irás iríais iría iréis iríamos iremos irá iré aba ada ida ía ara iera ad ed id ase iese aste iste an aban ían aran ieran asen iesen '+
@@ -411,7 +420,7 @@ function stemES(w){
   let r1 = w.length; for (let i = 1; i < w.length; i++) if (!isV(w[i]) && isV(w[i-1])){ r1 = i + 1; break; }
   const inR = (suf, r) => w.endsWith(suf) && w.length - suf.length >= r;
   // step 0: attached pronouns (cansarse, diciéndole)
-  for (const pr of byLen('selas selos sela selo las les los nos me se la le lo'.split(' '))){
+  for (const pr of ES0){
     if (!inR(pr, rv)) continue;
     const b = w.slice(0, -pr.length);
     if (/(iéndo|ándo|ár|ér|ír)$/.test(b)) w = deacc(b);
@@ -577,7 +586,9 @@ function ruleSuggestions(text){
     add(m.index, m.index + m[0].length, m[1], 'repetition', 'error', es ? 'Palabra repetida.' : 'Repeated word.', 'rw');
   });
   if (es){
-    run(/^([ \t]*)([-–]) ?(?=\S)/gm, m => add(m.index + m[1].length, m.index + m[0].length, '—', 'typography', 'punct', 'En el diálogo se usa raya (—), sin espacio después.', 'dlg'));
+    const lines = text.split('\n'), lineAt = p => text.slice(0, p).split('\n').length - 1;
+    const isItem = l => /^[ \t]*[-–*+] \S/.test(l || '');
+    run(/^([ \t]*)([-–]) ?(?=\S)/gm, m => { const n = lineAt(m.index); if (isItem(lines[n-1]) || isItem(lines[n+1])) return; add(m.index + m[1].length, m.index + m[0].length, '—', 'typography', 'punct', 'En el diálogo se usa raya (—), sin espacio después.', 'dlg'); });
     run(/^([ \t]*)— +(?=\S)/gm, m => add(m.index + m[1].length, m.index + m[0].length, '—', 'spacing', 'punct', 'Sin espacio después de la raya que abre el diálogo.', 'dsp2'));
   } else {
     run(/(?<![\p{L}\p{N}.'’])i(?=[\s,;:!?'’]|$)/gu, m => add(m.index, m.index+1, 'I', 'spelling', 'error', 'The pronoun "I" is always capitalized.', 'ii'));
@@ -632,9 +643,11 @@ function placeAI(text){
   const res = []; const taken = [];
   const overlaps = (s,e) => taken.some(([a,b]) => s < b && e > a);
   for (const sug of state.ai){
-    sug.unplaced = false; sug.waiting = false;
-    const hits = sug.find ? findAll(text, sug.find) : [];
-    if (!hits.length){ sug.unplaced = true; continue; }
+    sug.unplaced = false; sug.waiting = false; sug.done = false;
+    const all = sug.find ? findAll(text, sug.find) : [];
+    // a forgiving match that already reads like the replacement means it's fixed
+    const hits = all.filter(([i, len]) => text.slice(i, i + len) !== sug.replace);
+    if (!hits.length){ if (all.length) sug.done = true; else sug.unplaced = true; continue; }
     let best = null, bestScore = -1;
     for (const [i, len] of hits){
       if (overlaps(i, i + len)) continue;
@@ -645,6 +658,7 @@ function placeAI(text){
     taken.push([best[0], best[0] + best[1]]);
     res.push(withMark({ ...sug, start: best[0], end: best[0] + best[1], source: 'ai' }, text));
   }
+  if (state.ai.some(x => x.done)) state.ai = state.ai.filter(x => !x.done);
   return res;
 }
 
@@ -661,10 +675,9 @@ function render(){
 
   // boundaries
   const pts = new Set([0, text.length]);
-  const all = [];
-  sentRanges.forEach(r => { pts.add(r.start); pts.add(r.end); all.push(['L', r]); });
-  repRanges.forEach(r => { pts.add(r.start); pts.add(r.end); all.push(['R', r]); });
-  placed.forEach(r => { pts.add(r.ms); pts.add(r.me); all.push(['S', r]); });
+  sentRanges.forEach(r => { pts.add(r.start); pts.add(r.end); });
+  repRanges.forEach(r => { pts.add(r.start); pts.add(r.end); });
+  placed.forEach(r => { pts.add(r.ms); pts.add(r.me); });
   mapOcc = mapKey ? famOcc(mapKey) : [];
   if (mapKey && !mapOcc.length) closeMap(true);
   if (mapIdx >= mapOcc.length) mapIdx = Math.max(0, mapOcc.length - 1);
@@ -673,20 +686,30 @@ function render(){
   if (OVER.size) TOK.forEach(t => { if (t.st && OVER.has(t.st)){ ovR.push(t); pts.add(t.s); pts.add(t.e); } });
   const cuts = [...pts].sort((a,b) => a-b);
   let html = '';
-  let li = 0, ri = 0, si = 0;
+  // segments come in order, so each list is walked once with a pointer
+  const walker = (list, sk, ek) => {
+    const arr = list.map((r, i) => [r[sk], r[ek], i]).sort((x, y) => x[0] - y[0]); let j = 0;
+    return (a, b) => {
+      while (j < arr.length && arr[j][1] <= a) j++;
+      for (let k = j; k < arr.length && arr[k][0] <= a; k++) if (arr[k][1] >= b) return arr[k][2];
+      return -1;
+    };
+  };
+  const atL = walker(sentRanges, 'start', 'end'), atR = walker(repRanges, 'start', 'end'), atS = walker(placed, 'ms', 'me'),
+        atF = walker(mapOcc, 's', 'e'), atO = walker(ovR, 's', 'e');
   for (let k = 0; k < cuts.length - 1; k++){
     const a = cuts[k], b = cuts[k+1];
     if (a === b) continue;
     const seg = text.slice(a, b);
-    const L = sentRanges.find(r => r.start <= a && r.end >= b);
-    const R = repRanges.find(r => r.start <= a && r.end >= b);
-    const S = placed.find(r => r.ms <= a && r.me >= b);
-    const fi = mapOcc.findIndex(r => r.s <= a && r.e >= b);
-    const O = !S && ovR.find(t => t.s <= a && t.e >= b);
-    if (!L && !R && !S && fi < 0 && !O){ html += esc(seg); continue; }
+    const Lr = sentRanges[atL(a, b)];
+    const R = repRanges[atR(a, b)];
+    const S = placed[atS(a, b)];
+    const fi = atF(a, b);
+    const oi = atO(a, b), O = !S && oi >= 0;
+    if (!Lr && !R && !S && fi < 0 && !O){ html += esc(seg); continue; }
     const bgs = [];
     if (R) bgs.push(`linear-gradient(rgba(${R.color.join(',')},var(--repA)),rgba(${R.color.join(',')},var(--repA)))`);
-    if (L) bgs.push(`linear-gradient(var(${L.very ? '--vlong' : '--long'}),var(${L.very ? '--vlong' : '--long'}))`);
+    if (Lr) bgs.push(`linear-gradient(var(${Lr.very ? '--vlong' : '--long'}),var(${Lr.very ? '--vlong' : '--long'}))`);
     const cls = S ? `u-${S.severity}${S.id === activeId ? ' u-active' : ''}` : (O ? 'ov' : '');
     let st = bgs.length ? `background:${bgs.join(',')};` : '';
     if (fi >= 0) st += `box-shadow:inset 0 0 0 ${fi === mapIdx ? 2 : 1}px rgb(${colorFor(mapKey).join(',')});`;
@@ -697,7 +720,7 @@ function render(){
   updateBars();
   if (mapKey) updateMap();
 }
-function autosize(){ ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
+function autosize(){ const y = window.scrollY, x = window.scrollX; ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; if (window.scrollY !== y) window.scrollTo(x, y); }
 
 function updateBars(){
   const c = { error:0, punct:0, style:0 };
@@ -750,11 +773,12 @@ function hideCard(){ if (activeId === null && card.style.display !== 'block') re
 function current(){ return placed.find(p => p.id === activeId); }
 
 function replaceRange(start, end, str){
+  const expected = ta.value.slice(0, start) + str + ta.value.slice(end);
   ta.focus();
   ta.setSelectionRange(start, end);
   let ok = false;
-  try { ok = document.execCommand('insertText', false, str); } catch(e){}
-  if (!ok || ta.value.slice(start, start + str.length) !== str){ ta.setRangeText(str, start, end, 'end'); }
+  try { ok = str === '' ? document.execCommand('delete') : document.execCommand('insertText', false, str); } catch(e){}
+  if (!ok || ta.value !== expected){ ta.value = expected; ta.setSelectionRange(start + str.length, start + str.length); }
 }
 function accept(){
   const s = current(); if (!s) return;
@@ -857,10 +881,10 @@ function openMap(key, p){
   const occ = famOcc(key);
   const j = occ.findIndex(o => o.s <= p && o.e >= p);
   if (j >= 0) mapIdx = j; else if (changed) mapIdx = 0;
-  $('#map').classList.add('on');
+  $('#map').classList.add('on'); document.body.classList.add('mapon');
   render();
 }
-function closeMap(silent){ if (!mapKey) return; mapKey = null; mapOcc = []; $('#map').classList.remove('on'); if (!silent) render(); }
+function closeMap(silent){ if (!mapKey) return; mapKey = null; mapOcc = []; $('#map').classList.remove('on'); document.body.classList.remove('mapon'); if (!silent) render(); }
 function updateMap(){
   const occ = mapOcc; if (!occ.length) return;
   const lab = labelOf(occ);
@@ -937,7 +961,7 @@ $('#words').onclick = e => {
     const lab = labelOf(l.map(i => ({ w: TOK[i].w })));
     const b = document.createElement('button'); b.className = 'item';
     b.innerHTML = `<span><span class="chip" style="background:rgb(${colorFor(k).join(',')})"></span>${esc(lab[0][0])}${lab.length > 1 ? ' <small>+' + (lab.length - 1) + '</small>' : ''}</span><span>${l.length >= overTh ? '● ' : ''}×${l.length}</span>`;
-    b.onclick = () => { closeAll(); mapKey = k; mapIdx = 0; $('#map').classList.add('on'); mapOcc = famOcc(k); jumpOcc(0); };
+    b.onclick = () => { closeAll(); mapKey = k; mapIdx = 0; $('#map').classList.add('on'); document.body.classList.add('mapon'); mapOcc = famOcc(k); jumpOcc(0); };
     pop.appendChild(b);
   });
   closeAll(); pop.style.display = 'block';
@@ -950,19 +974,19 @@ $$('#top [data-pair]').forEach(b => b.onclick = () => {
   const [o, c] = b.dataset.pair.split('|'); const s = ta.selectionStart, e = ta.selectionEnd; const sel = ta.value.slice(s, e);
   replaceRange(s, e, o + sel + c); ta.setSelectionRange(s + o.length, s + o.length + sel.length); afterEdit(true);
 });
-function transformScope(fn){
+function transformScope(fn, lineBased){
   let s = ta.selectionStart, e = ta.selectionEnd;
   if (s === e){ s = 0; e = ta.value.length; }
-  else { s = ta.value.lastIndexOf('\n', s - 1) + 1; }
+  else if (lineBased){ s = ta.value.lastIndexOf('\n', s - 1) + 1; }
   const before = ta.value.slice(s, e), after = fn(before);
   if (before === after){ toast(t('nothingChange')); return; }
   replaceRange(s, e, after); afterEdit(true); toast(t('done'));
 }
-$('#fixDialogue').onclick = () => transformScope(t => t.replace(/^([ \t]*)[-–—] ?(?=\S)/gm, '$1—'));
+$('#fixDialogue').onclick = () => transformScope(t => t.replace(/^([ \t]*)[-–—] ?(?=\S)/gm, '$1—'), true);
 $('#fixQuotes').onclick = () => transformScope(t => {
   const [o, c] = L() === 'es' ? ['«','»'] : ['“','”'];
-  let open = true;
-  t = t.replace(/"/g, () => { const r = open ? o : c; open = !open; return r; });
+  // opening quote: at the start, or after a space or opening punctuation; otherwise closing
+  t = t.replace(/"/g, (q, i, all) => /^$|[\s(\[{—–«“¿¡]/.test(i ? all[i-1] : '') ? o : c);
   if (L() === 'en') t = t.replace(/(\p{L})'(\p{L})/gu, '$1’$2');
   return t;
 });
@@ -970,16 +994,16 @@ $('#fixQuotes').onclick = () => transformScope(t => {
 /* AI prompt */
 function buildPrompt(){
   const es = L() === 'es';
-  const L = es ? 'Spanish' : 'English';
+  const LN = es ? 'Spanish' : 'English';
   const ign = state.ignored.filter(k => k.startsWith('a|')).map(k => { const [, f, r] = k.split('|'); return `- "${f}" → "${r}"`; });
-  return `You are a careful proofreader. The text below is in ${L}.
+  return `You are a careful proofreader. The text below is in ${LN}.
 
 Find typos, spelling mistakes${es ? ' (including missing or wrong accents and ¿ ¡)' : ''}, grammar and agreement errors, and punctuation problems. Flag obvious repetitions and clumsy wording too, but only sparingly.
 
 This may be fiction. Respect the author's voice, dialogue, slang, regional usage${es ? ' (for example voseo)' : ''} and anything that looks deliberately non-standard. Do not rewrite for style. Do not change the meaning.${es ? '\nFor dialogue, follow RAE rules for the raya (—).' : ''}
 
 Return ONLY a JSON array, with no commentary before or after it. One object per problem:
-{"find": "...", "replace": "...", "type": "spelling|grammar|punctuation|typography|repetition|wording", "severity": "error|punct|style", "note": "short explanation in ${L}"}
+{"find": "...", "replace": "...", "type": "spelling|grammar|punctuation|typography|repetition|wording", "severity": "error|punct|style", "note": "short explanation in ${LN}"}
 
 Rules for "find":
 - Copy it EXACTLY from the text, character for character (same accents, quotes, dashes and spaces).
@@ -1003,11 +1027,35 @@ async function copyText(t){
     x.remove(); return ok;
   }
 }
-$('#copyPrompt').onclick = async () => {
+$('#copyPrompt').onclick = async e => {
+  e.stopPropagation();
   if (!ta.value.trim()){ toast(t('needText')); return; }
   state.original = ta.value; persist();
-  toast(await copyText(buildPrompt()) ? t('copied') : t('noCopy'));
+  const ok = await copyText(buildPrompt());
+  showAIMenu(ok);
 };
+const AIS = [
+  ['Claude', 'https://claude.ai/new'],
+  ['Gemini', 'https://gemini.google.com/app'],
+  ['ChatGPT', 'https://chatgpt.com/'],
+  ['DeepSeek', 'https://chat.deepseek.com/'],
+  ['Copilot', 'https://copilot.microsoft.com/'],
+  ['Grok', 'https://grok.com/']
+];
+function showAIMenu(ok){
+  const pop = $('#aiPop');
+  pop.innerHTML = `<div class="hd2">${ok ? t('aiPick') : t('aiFail')}</div>`;
+  if (ok) AIS.forEach(([name, url]) => {
+    const b = document.createElement('button'); b.className = 'item';
+    b.innerHTML = `<span>${name}</span><span>↗</span>`;
+    b.onclick = () => { window.open(url, '_blank', 'noopener'); closeAll(); };
+    pop.appendChild(b);
+  });
+  closeAll();
+  const r = $('#copyPrompt').getBoundingClientRect();
+  pop.style.display = 'block';
+  pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - pop.offsetWidth - 8)) + 'px';
+}
 $('#pasteResult').onclick = () => { $('#pasteArea').value = ''; $('#pasteMsg').textContent = ''; openModal('#pasteModal'); setTimeout(() => $('#pasteArea').focus(), 30); };
 function parseAI(raw){
   let j = raw.trim().replace(/^```(?:json)?/i, '').replace(/```$/,'').trim();
@@ -1052,6 +1100,7 @@ $('#applyPaste').onclick = () => {
   for (const it of items){
     if (!it || typeof it.find !== 'string' || typeof it.replace !== 'string' || it.find === it.replace){ skipped++; continue; }
     if (state.ignored.includes('a|' + it.find + '|' + it.replace)){ skipped++; continue; }
+    if (state.ai.some(x => x.find === it.find && x.replace === it.replace)){ skipped++; continue; }
     const hits = findAll(text, it.find);
     const free = hits.find(([j, len]) => !taken.some(([a,b]) => j < b && j + len > a)) || hits[0];
     const i = free ? free[0] : -1;
@@ -1152,6 +1201,7 @@ function loadFile(f){
     if (ta.value.trim() && !confirm(t('cReplace', f.name))) return;
     const m = text.match(/\n*<!--\s*proofrender\s*([\s\S]*?)-->\s*$/);
     state.ai = []; state.original = null; state.ignored = [];
+    let damaged = false;
     if (m){
       try {
         const d = JSON.parse(m[1]);
@@ -1160,10 +1210,10 @@ function loadFile(f){
         if (d.show) Object.assign(state.show, d.show);
         state.original = d.original ?? null; state.ignored = d.ignored || [];
         state.ai = (d.suggestions || []).map(s => ({ ...s, id: uid++ }));
-      } catch(err){ toast(t('damaged')); }
+      } catch(err){ damaged = true; }
     }
     ta.value = text; closeMap(true); hideCard(); syncSettings(); render(); persist(); window.scrollTo(0, 0);
-    toast(t('opened', f.name));
+    toast(damaged ? t('damaged') : t('opened', f.name));
   };
   r.readAsText(f, 'utf-8');
 }

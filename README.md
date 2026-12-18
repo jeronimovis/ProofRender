@@ -31,8 +31,8 @@ It is a single HTML file. It runs in the browser, needs no account or installati
 ### How to use it
 
 1. Open ProofRender and write or paste your text.
-2. Click **copy prompt** and paste it into your AI.
-3. Copy the AI's whole answer, click **paste result**, paste it and click **Apply**.
+2. Click **copy for corrections** and paste it into your AI.
+3. Copy the AI's whole answer, click **paste AI result**, paste it and click **Apply**.
 4. Click the underlines, or the coloured counters at the bottom right, to go through the corrections.
 
 The full guide is in the [reference](https://jeronimovis.github.io/ProofRender/reference.html).
@@ -72,8 +72,8 @@ Es un solo archivo HTML. Funciona en el navegador, no necesita cuenta ni instala
 ### Cómo se usa
 
 1. Abrí ProofRender y escribí o pegá tu texto.
-2. Hacé clic en **copiar prompt** y pegalo en tu IA.
-3. Copiá la respuesta completa de la IA, hacé clic en **pegar resultado**, pegala y hacé clic en **Aplicar**.
+2. Hacé clic en **copiar para corregir** y pegalo en tu IA.
+3. Copiá la respuesta completa de la IA, hacé clic en **pegar resultado de IA**, pegala y hacé clic en **Aplicar**.
 4. Hacé clic en los subrayados, o en los contadores de colores de abajo a la derecha, para recorrer las correcciones.
 
 La guía completa está en la [referencia](https://jeronimovis.github.io/ProofRender/reference.html).

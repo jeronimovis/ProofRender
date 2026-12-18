@@ -207,7 +207,7 @@ footer a{color:var(--fg)}
   <div class="steps">
     <div class="step">
       <div class="art"><div class="col">
-        <div class="bar bt"><span>— « » “ ” … <en>dialogue</en><es>diálogo</es></span><span><en>copy prompt</en><es>copiar prompt</es></span></div>
+        <div class="bar bt"><span>— « » “ ” … <en>dialogue</en><es>diálogo</es></span><span><en>copy for corrections</en><es>copiar para corregir</es></span></div>
         <div class="ln m"></div><div class="ln"></div><div class="ln s"></div><div class="ln m"></div><div class="ln xs"></div>
         <div class="bar bot"><span>▭ ▭ ⚙ ◐ ? &nbsp;<en>Saved in this browser</en><es>Guardado en este navegador</es></span><span>■ ■ ■ 318</span></div>
       </div></div>
@@ -216,7 +216,7 @@ footer a{color:var(--fg)}
     </div>
     <div class="step">
       <div class="art"><div class="col" style="position:relative">
-        <div class="bar bt"><span class="ring">— « » …</span><span class="ring" style="outline-color:var(--style)"><en>copy prompt · paste result</en><es>copiar · pegar</es></span></div>
+        <div class="bar bt"><span class="ring">— « » …</span><span class="ring" style="outline-color:var(--style)"><en>copy for corrections · paste AI result</en><es>copiar · pegar</es></span></div>
         <div class="ln m"></div><div class="ln"></div><div class="ln s"></div>
         <div class="bar bot"><span class="ring" style="outline-color:var(--punct)">▭ ▭ ⚙ ◐ ?</span><span class="ring" style="outline-color:#78c896"><i style="color:var(--err)">■</i> <i style="color:var(--punct)">■</i> <i style="color:var(--style)">■</i> 318</span></div>
       </div></div>
@@ -243,12 +243,18 @@ footer a{color:var(--fg)}
   <div class="steps">
     <div class="step">
       <div class="art"><div class="col">
-        <div class="bar bt"><span>— « » …</span><span><span class="ui-btn lit ring cur"><en>copy prompt</en><es>copiar prompt</es></span> <span class="ui-btn"><en>paste result</en><es>pegar resultado</es></span></span></div>
+        <div class="bar bt"><span>— « » …</span><span><span class="ui-btn lit ring cur"><en>copy for corrections</en><es>copiar para corregir</es></span> <span class="ui-btn"><en>paste AI result</en><es>pegar resultado de IA</es></span></span></div>
         <div class="ln m"></div><div class="ln"></div><div class="ln s"></div>
-        <div style="text-align:center;margin-top:14px"><span style="background:var(--a-fg);color:var(--a-bg);padding:3px 9px;font-size:10px"><en>Prompt copied — paste it into your AI</en><es>Prompt copiado — pegalo en tu IA</es></span></div>
+        <div class="pop" style="position:absolute;right:16px;top:44px;min-width:150px">
+          <div class="it lab" style="font-size:9px;text-transform:uppercase;letter-spacing:.06em"><en>Prompt copied. Paste it into:</en><es>Prompt copiado. Pegalo en:</es></div>
+          <div class="it ring cur"><span>Claude</span><small>↗</small></div>
+          <div class="it"><span>Gemini</span><small>↗</small></div>
+          <div class="it"><span>ChatGPT</span><small>↗</small></div>
+          <div class="it lab"><span>…</span></div>
+        </div>
       </div></div>
-      <h3><span class="n">1</span><en>Copy the prompt</en><es>Copiá el prompt</es></h3>
-      <p><en>It copies the instructions plus your whole text. ProofRender also keeps this version as the <b>original</b>.</en><es>Copia las instrucciones junto con todo tu texto. ProofRender además guarda esta versión como <b>original</b>.</es></p>
+      <h3><span class="n">1</span><en>Copy for corrections, pick an AI</en><es>Copiar para corregir, elegí una IA</es></h3>
+      <p><en>It copies the instructions plus your whole text and opens a menu of AI chats: Claude, Gemini, ChatGPT, DeepSeek, Copilot, Grok. Click one to open it in a new tab. ProofRender also keeps this version as the <b>original</b>.</en><es>Copia las instrucciones junto con todo tu texto y abre un menú de chats de IA: Claude, Gemini, ChatGPT, DeepSeek, Copilot, Grok. Hacé clic en uno para abrirlo en una pestaña nueva. ProofRender además guarda esta versión como <b>original</b>.</es></p>
     </div>
     <div class="step">
       <div class="art"><div class="chat">
@@ -276,8 +282,8 @@ footer a{color:var(--fg)}
         <div class="bd"><div class="code">[{"find": "nada, fue", …</div></div>
         <div class="ft"><span class="btn"><en>Cancel</en><es>Cancelar</es></span><span class="btn pri ring cur"><en>Apply</en><es>Aplicar</es></span></div>
       </div></div>
-      <h3><span class="n">4</span><en>Paste result, Apply</en><es>Pegar resultado, Aplicar</es></h3>
-      <p><en>Click <b>paste result</b>, paste the answer and click <b>Apply</b>. A message says how many suggestions loaded.</en><es>Hacé clic en <b>pegar resultado</b>, pegá la respuesta y hacé clic en <b>Aplicar</b>. Un mensaje dice cuántas sugerencias se cargaron.</es></p>
+      <h3><span class="n">4</span><en>Paste AI result, Apply</en><es>Pegar resultado de IA, Aplicar</es></h3>
+      <p><en>Click <b>paste AI result</b>, paste the answer and click <b>Apply</b>. A message says how many suggestions loaded.</en><es>Hacé clic en <b>pegar resultado de IA</b>, pegá la respuesta y hacé clic en <b>Aplicar</b>. Un mensaje dice cuántas sugerencias se cargaron.</es></p>
     </div>
     <div class="step">
       <div class="art"><div class="col">
@@ -393,7 +399,7 @@ footer a{color:var(--fg)}
 <!-- ============ RULES ============ -->
 <section id="rules">
   <h2><en>Built-in rules</en><es>Reglas incorporadas</es> <small><en>instant, no AI</en><es>al instante, sin IA</es></small></h2>
-  <p class="lead"><en>They open the same card, marked <i>rule</i>. When an AI suggestion covers the same words, the AI one wins.</en><es>Abren la misma tarjeta, marcada <i>regla</i>. Cuando una sugerencia de la IA cubre las mismas palabras, gana la de la IA.</es></p>
+  <p class="lead"><en>They open the same card, marked <i>rule</i>. When an AI suggestion covers the same words, the AI one wins. Lists (several lines in a row starting with “- ”) are not flagged as dialogue.</en><es>Abren la misma tarjeta, marcada <i>regla</i>. Cuando una sugerencia de la IA cubre las mismas palabras, gana la de la IA. Las listas (varias líneas seguidas que empiezan con «- ») no se marcan como diálogo.</es></p>
   <table>
     <tr><th><en>Rule</en><es>Regla</es></th><th><en>Example</en><es>Ejemplo</es></th><th><en>Language</en><es>Idioma</es></th></tr>
     <tr><td><en>Double space</en><es>Espacio doble</es></td><td><code>y··volví</code> → <code>y·volví</code></td><td><en>both</en><es>ambos</es></td></tr>
