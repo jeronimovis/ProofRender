@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProofRender · Reference</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2226%22%20fill%3D%22%2324282d%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%2253%22%20height%3D%2253%22%20rx%3D%224%22%20fill%3D%22%23e9e7e2%22/%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M30.8%2028.6H47.2C54.6%2028.6%2058.6%2032.2%2058.6%2037.4C58.6%2042.8%2054.4%2046.2%2047.2%2046.2H42.6V57.2L46.6%2058.1V58.9H30.8V58.1L34.1%2057.2V30.3L30.8%2029.4ZM42.6%2030.3V44.5H46.2C50%2044.5%2050.4%2041.2%2050.4%2037.4C50.4%2033.6%2050%2030.3%2046.2%2030.3Z%22%20fill%3D%22%2324282d%22/%3E%3Cpath%20d%3D%22M82.2%2021.2H102M82.2%2036.8H102M82.2%2052.2H102M82.2%2067.8H102M21.2%2083.2H102M21.2%2098.8H46%22%20stroke%3D%22%23e9e7e2%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.82%22/%3E%3Crect%20x%3D%2253%22%20y%3D%2295.55%22%20width%3D%226.5%22%20height%3D%226.5%22%20rx%3D%221%22%20fill%3D%22%23e5737a%22/%3E%3Crect%20x%3D%2263%22%20y%3D%2295.55%22%20width%3D%226.5%22%20height%3D%226.5%22%20rx%3D%221%22%20fill%3D%22%23e5737a%22%20opacity%3D%220.6%22/%3E%3Crect%20x%3D%2273%22%20y%3D%2295.55%22%20width%3D%226.5%22%20height%3D%226.5%22%20rx%3D%221%22%20fill%3D%22%23e5737a%22%20opacity%3D%220.3%22/%3E%3C/svg%3E">
+<script>
+(function(){
+  var r = document.documentElement, th, lg;
+  try { th = localStorage.getItem('proofrender-ref-theme'); lg = localStorage.getItem('proofrender-ref-lang'); } catch(e){}
+  r.dataset.theme = th || 'light';
+  r.dataset.pick = lg || 'auto';
+  var dev = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+  var L = (lg && lg !== 'auto') ? lg : dev;
+  r.dataset.lang = L; r.lang = L;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--font:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+[data-theme="light"]{--bg:#fbfbf9;--fg:#262626;--dim:#8a8a8a;--line:#e4e4e0;--soft:#f1f1ed;--err:#c8323c;--punct:#b07a10;--style:#3559c7;color-scheme:light}
+[data-theme="dark"]{--bg:#191919;--fg:#d2d2d2;--dim:#7a7a7a;--line:#2c2c2c;--soft:#212121;--err:#e5737a;--punct:#e3b964;--style:#7f9ff0;color-scheme:dark}
+*{box-sizing:border-box;border-radius:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--fg);font:14.5px/1.75 var(--font)}
+[data-lang="en"] [lang="es"],[data-lang="es"] [lang="en"]{display:none !important}
+a{color:inherit}
+code,kbd{font-family:var(--font);font-size:13px;background:var(--soft);border:1px solid var(--line);padding:0 5px;white-space:nowrap}
+pre{font-family:var(--font);font-size:13px;background:var(--soft);border:1px solid var(--line);padding:12px 14px;margin:0 0 14px;white-space:pre-wrap;line-height:1.6}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:980px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:8px}
+.top nav{flex:1;display:flex;overflow-x:auto;font-size:12px}
+.top nav a{padding:14px 10px;color:var(--dim);text-decoration:none;white-space:nowrap}
+.top nav a:hover{color:var(--fg)}
+.seg{display:flex;border:1px solid var(--line);font-size:11.5px}
+.seg button{font:inherit;background:none;border:0;color:var(--dim);padding:4px 9px;cursor:pointer}
+.seg button.on{background:var(--fg);color:var(--bg)}
+.tb{font:11.5px var(--font);background:none;border:1px solid var(--line);color:var(--dim);padding:4px 10px;cursor:pointer}
+.tb:hover{color:var(--fg)}
+header{max-width:980px;margin:0 auto;padding:64px 24px 24px;display:flex;gap:22px;align-items:center}
+header img{width:64px;height:64px}
+header h1{font-size:28px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--dim)}
+main{max-width:980px;margin:0 auto;padding:0 24px 80px}
+section{padding-top:40px}
+h2{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--fg)}
+h3{font-size:14.5px;font-weight:600;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+ol,ul{margin:0 0 14px;padding-left:1.4em;max-width:72ch}
+li{margin-bottom:4px}
+.dim{color:var(--dim)}
+table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:13.5px}
+th{text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);border-bottom:1px solid var(--fg);padding:6px 14px 6px 0}
+td{border-bottom:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}
+td:first-child{white-space:nowrap;width:1%}
+.sw{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:-1px}
+.u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.ov{text-decoration:underline dotted;text-underline-offset:4px;text-decoration-color:var(--dim)}
+.rep{background:rgba(127,159,240,.25)}
+.long{background:rgba(128,128,128,.12)}
+.box{border:1px solid var(--line);padding:14px 18px;margin:0 0 14px}
+footer{max-width:980px;margin:0 auto;padding:0 24px 50px;color:var(--dim);font-size:12px}
+@media (max-width:720px){td:first-child{white-space:normal}.top nav{display:none}}
+@media print{.top{display:none}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top-in">
+  <nav>
+    <a href="#start"><span lang="en">Start</span><span lang="es">Inicio</span></a>
+    <a href="#ai"><span lang="en">AI</span><span lang="es">IA</span></a>
+    <a href="#marks"><span lang="en">Marks</span><span lang="es">Marcas</span></a>
+    <a href="#rules"><span lang="en">Rules</span><span lang="es">Reglas</span></a>
+    <a href="#rep"><span lang="en">Repetitions</span><span lang="es">Repeticiones</span></a>
+    <a href="#tools"><span lang="en">Toolbar</span><span lang="es">Barra</span></a>
+    <a href="#files"><span lang="en">Files</span><span lang="es">Archivos</span></a>
+    <a href="#settings"><span lang="en">Settings</span><span lang="es">Ajustes</span></a>
+    <a href="#keys"><span lang="en">Keys</span><span lang="es">Teclas</span></a>
+    <a href="#trouble"><span lang="en">Problems</span><span lang="es">Problemas</span></a>
+  </nav>
+  <div class="seg" id="langSeg"><button data-l="auto">Auto</button><button data-l="es">ES</button><button data-l="en">EN</button></div>
+  <button class="tb" id="themeBtn"><span lang="en">Light / dark</span><span lang="es">Claro / oscuro</span></button>
+</div></div>
+
+<header>
+  <img id="logo" alt="">
+  <div>
+    <h1>ProofRender</h1>
+    <p lang="en">Reference: every feature and how to use it.</p>
+    <p lang="es">Referencia: cada función y cómo usarla.</p>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= START ================= -->
+<section id="start">
+  <h2><span lang="en">Getting started</span><span lang="es">Para empezar</span></h2>
+  <div lang="en">
+    <ul>
+      <li><b>index.html</b> is the editor. <b>reference.html</b> is this page. Keep them in the same folder.</li>
+      <li>Open index.html in a browser (Chrome, Edge, Firefox). It works offline too; only the font needs a connection.</li>
+      <li>Write or paste your text. ProofRender saves it in that browser as you type (the status line says <i>Saved in this browser</i>). Close the tab and it's still there next time.</li>
+      <li>The browser copy belongs to that browser on that computer. To move a text, or keep a safe copy, download it (see <a href="#files">Files</a>).</li>
+    </ul>
+    <h3>The screen</h3>
+    <table>
+      <tr><td>Top left</td><td>Fiction toolbar: — « » “ ” … ¿ ? ¡ ! dialogue quotes. Faint until you move the mouse over it.</td></tr>
+      <tr><td>Top right</td><td>copy prompt · paste result · original.</td></tr>
+      <tr><td>Bottom left</td><td>Open · Download · Settings · Light/dark · status line.</td></tr>
+      <tr><td>Bottom right</td><td>Waiting and unplaced counters · the three coloured counters · word count.</td></tr>
+      <tr><td>Right side</td><td>The repetition map, when you open it.</td></tr>
+    </table>
+  </div>
+  <div lang="es">
+    <ul>
+      <li><b>index.html</b> es el editor. <b>reference.html</b> es esta página. Tenelos en la misma carpeta.</li>
+      <li>Abrí index.html en un navegador (Chrome, Edge, Firefox). Funciona sin internet; solo la fuente necesita conexión.</li>
+      <li>Escribí o pegá tu texto. ProofRender lo guarda en ese navegador mientras escribís (la línea de estado dice <i>Guardado en este navegador</i>). Si cerrás la pestaña, la próxima vez sigue ahí.</li>
+      <li>Esa copia queda en ese navegador, en esa computadora. Para llevar un texto a otro lado, o tener una copia segura, descargalo (ver <a href="#files">Archivos</a>).</li>
+    </ul>
+    <h3>La pantalla</h3>
+    <table>
+      <tr><td>Arriba a la izquierda</td><td>Barra para ficción: — « » “ ” … ¿ ? ¡ ! diálogo comillas. Se ve tenue hasta que pasás el mouse.</td></tr>
+      <tr><td>Arriba a la derecha</td><td>copiar prompt · pegar resultado · original.</td></tr>
+      <tr><td>Abajo a la izquierda</td><td>Abrir · Descargar · Ajustes · Claro/oscuro · línea de estado.</td></tr>
+      <tr><td>Abajo a la derecha</td><td>Contadores de en espera y sin ubicar · los tres contadores de colores · cantidad de palabras.</td></tr>
+      <tr><td>A la derecha</td><td>El mapa de repeticiones, cuando lo abrís.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= AI ================= -->
+<section id="ai">
+  <h2><span lang="en">Corrections with an AI</span><span lang="es">Correcciones con una IA</span></h2>
+  <div lang="en">
+    <ol>
+      <li>Click <b>copy prompt</b>. It copies the instructions plus your whole text. At the same moment ProofRender keeps a copy of the text as the <b>original</b>.</li>
+      <li>Paste it into any AI (Claude, Gemini, ChatGPT…) and send it.</li>
+      <li>Copy the AI's whole answer.</li>
+      <li>Click <b>paste result</b>, paste it in the box, click <b>Apply</b>.</li>
+      <li>The corrections appear as underlines in your text. Go through them with the counters at the bottom right, or click any underline.</li>
+    </ol>
+    <p>You can paste results more than once: new suggestions are added to the ones you haven't handled yet. Suggestions you already ignored are left out of the next prompt and skipped if the AI sends them again.</p>
+    <h3>What the AI sends back</h3>
+    <p>A list in JSON. Each correction has five fields:</p>
+<pre>[
+  {"find": "se de cuenta que",
+   "replace": "se dé cuenta de que",
+   "type": "grammar",
+   "severity": "error",
+   "note": "Falta tilde diacrítica en «dé»."}
+]</pre>
+    <table>
+      <tr><th>Field</th><th>Meaning</th></tr>
+      <tr><td>find</td><td>The words copied exactly from your text, with a little context so ProofRender can find the spot.</td></tr>
+      <tr><td>replace</td><td>What goes in place of <code>find</code>.</td></tr>
+      <tr><td>type</td><td>spelling, grammar, punctuation, typography, repetition or wording. Shown in the card.</td></tr>
+      <tr><td>severity</td><td><code>error</code>, <code>punct</code> or <code>style</code>. Decides the colour.</td></tr>
+      <tr><td>note</td><td>The explanation, in the language of your text.</td></tr>
+    </table>
+    <p>ProofRender tolerates the usual AI slips: text before or after the list, <code>```json</code> fences, quote marks from your text left unescaped, a comma too many.</p>
+    <h3>Waiting and unplaced</h3>
+    <table>
+      <tr><td>+2 waiting</td><td>Suggestions on the same words as another one. Only one can be underlined at a time; the next opens as soon as you accept or ignore the first.</td></tr>
+      <tr><td>3 unplaced</td><td>The AI quoted something that isn't in your text (it misquoted, or you changed that part). Click the counter to read them and discard them.</td></tr>
+    </table>
+  </div>
+  <div lang="es">
+    <ol>
+      <li>Hacé clic en <b>copiar prompt</b>. Copia las instrucciones junto con todo tu texto. En ese momento ProofRender guarda una copia del texto como <b>original</b>.</li>
+      <li>Pegalo en cualquier IA (Claude, Gemini, ChatGPT…) y envialo.</li>
+      <li>Copiá la respuesta completa de la IA.</li>
+      <li>Hacé clic en <b>pegar resultado</b>, pegala en el cuadro y hacé clic en <b>Aplicar</b>.</li>
+      <li>Las correcciones aparecen subrayadas en tu texto. Recorrelas con los contadores de abajo a la derecha, o hacé clic en cualquier subrayado.</li>
+    </ol>
+    <p>Podés pegar resultados más de una vez: las sugerencias nuevas se suman a las que todavía no resolviste. Las que ya ignoraste quedan fuera del próximo prompt y se saltean si la IA las vuelve a mandar.</p>
+    <h3>Qué devuelve la IA</h3>
+    <p>Una lista en JSON. Cada corrección tiene cinco campos:</p>
+<pre>[
+  {"find": "se de cuenta que",
+   "replace": "se dé cuenta de que",
+   "type": "grammar",
+   "severity": "error",
+   "note": "Falta tilde diacrítica en «dé»."}
+]</pre>
+    <table>
+      <tr><th>Campo</th><th>Significado</th></tr>
+      <tr><td>find</td><td>Las palabras copiadas tal cual de tu texto, con un poco de contexto para que ProofRender encuentre el lugar.</td></tr>
+      <tr><td>replace</td><td>Lo que va en lugar de <code>find</code>.</td></tr>
+      <tr><td>type</td><td>spelling, grammar, punctuation, typography, repetition o wording. Aparece en la tarjeta.</td></tr>
+      <tr><td>severity</td><td><code>error</code>, <code>punct</code> o <code>style</code>. Define el color.</td></tr>
+      <tr><td>note</td><td>La explicación, en el idioma de tu texto.</td></tr>
+    </table>
+    <p>ProofRender tolera los descuidos habituales de las IA: texto antes o después de la lista, bloques <code>```json</code>, comillas de tu texto sin escapar, una coma de más.</p>
+    <h3>En espera y sin ubicar</h3>
+    <table>
+      <tr><td>+2 en espera</td><td>Sugerencias sobre las mismas palabras que otra. Solo una puede estar subrayada a la vez; la siguiente se abre apenas aceptás o ignorás la primera.</td></tr>
+      <tr><td>3 sin ubicar</td><td>La IA citó algo que no está en tu texto (lo copió mal, o cambiaste esa parte). Hacé clic en el contador para leerlas y descartarlas.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= MARKS ================= -->
+<section id="marks">
+  <h2><span lang="en">Marks in the text</span><span lang="es">Marcas en el texto</span></h2>
+  <div lang="en">
+    <table>
+      <tr><th>Mark</th><th>Meaning</th></tr>
+      <tr><td><span class="u" style="text-decoration-color:var(--err)">word</span></td><td><span class="sw" style="background:var(--err)"></span><b>Error</b>: spelling, accents, grammar, agreement.</td></tr>
+      <tr><td><span class="u" style="text-decoration-color:var(--punct)">word</span></td><td><span class="sw" style="background:var(--punct)"></span><b>Punctuation</b> and typography.</td></tr>
+      <tr><td><span class="u" style="text-decoration-color:var(--style)">word</span></td><td><span class="sw" style="background:var(--style)"></span><b>Style</b>: repetition, wording, clarity.</td></tr>
+      <tr><td><span class="rep">casa</span></td><td>Repetition close by. Every word of the same family has the same colour.</td></tr>
+      <tr><td><span class="ov">casa</span></td><td>Overused word: too many times in the whole text, even far apart.</td></tr>
+      <tr><td><span class="long">a sentence…</span></td><td>Long sentence. A darker shade means very long (1.5 × the limit).</td></tr>
+    </table>
+    <h3>The card</h3>
+    <p>Click an underline and a card opens with the explanation and the change: the rest of the phrase is dimmed, the old part struck through, the new part highlighted.</p>
+    <ul>
+      <li>The underline covers only what changes: one word, a comma, an extra space. When something is missing (a comma before "but"), the word next to the gap is underlined.</li>
+      <li><b>Accept</b> makes the change and jumps to the next suggestion. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> does the same.</li>
+      <li><b>Ignore</b> drops it and remembers that you did. Use it for the things you write that way on purpose.</li>
+      <li>Accepting can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</li>
+    </ul>
+    <h3>Counters</h3>
+    <p>The three coloured squares at the bottom right count the suggestions of each kind. Click one to jump to the next suggestion of that colour.</p>
+    <h3>Status line</h3>
+    <p>With the cursor on a repeated word, it shows the family and the count (“cansado” family ×4 in text, 3 close). Inside a long sentence it shows the number of words.</p>
+  </div>
+  <div lang="es">
+    <table>
+      <tr><th>Marca</th><th>Significado</th></tr>
+      <tr><td><span class="u" style="text-decoration-color:var(--err)">palabra</span></td><td><span class="sw" style="background:var(--err)"></span><b>Error</b>: ortografía, tildes, gramática, concordancia.</td></tr>
+      <tr><td><span class="u" style="text-decoration-color:var(--punct)">palabra</span></td><td><span class="sw" style="background:var(--punct)"></span><b>Puntuación</b> y tipografía.</td></tr>
+      <tr><td><span class="u" style="text-decoration-color:var(--style)">palabra</span></td><td><span class="sw" style="background:var(--style)"></span><b>Estilo</b>: repetición, redacción, claridad.</td></tr>
+      <tr><td><span class="rep">casa</span></td><td>Repetición cercana. Todas las palabras de una misma familia tienen el mismo color.</td></tr>
+      <tr><td><span class="ov">casa</span></td><td>Palabra sobreusada: demasiadas veces en todo el texto, aunque estén lejos.</td></tr>
+      <tr><td><span class="long">una oración…</span></td><td>Oración larga. Un tono más oscuro indica muy larga (1,5 × el límite).</td></tr>
+    </table>
+    <h3>La tarjeta</h3>
+    <p>Hacé clic en un subrayado y se abre una tarjeta con la explicación y el cambio: el resto de la frase en gris, la parte vieja tachada y la nueva resaltada.</p>
+    <ul>
+      <li>El subrayado marca solo lo que cambia: una palabra, una coma, un espacio de más. Cuando falta algo (una coma antes de "pero"), se subraya la palabra junto al hueco.</li>
+      <li><b>Aceptar</b> hace el cambio y pasa a la sugerencia siguiente. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> hace lo mismo.</li>
+      <li><b>Ignorar</b> la descarta y se acuerda de que lo hiciste. Usalo para lo que escribís así a propósito.</li>
+      <li>Lo que aceptás se puede deshacer con <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</li>
+    </ul>
+    <h3>Contadores</h3>
+    <p>Los tres cuadraditos de colores de abajo a la derecha cuentan las sugerencias de cada tipo. Hacé clic en uno para ir a la siguiente de ese color.</p>
+    <h3>Línea de estado</h3>
+    <p>Con el cursor sobre una palabra repetida, muestra la familia y la cantidad («cansado» (familia) ×4 en el texto, 3 cerca). Dentro de una oración larga, muestra cuántas palabras tiene.</p>
+  </div>
+</section>
+
+<!-- ================= RULES ================= -->
+<section id="rules">
+  <h2><span lang="en">Built-in rules</span><span lang="es">Reglas incorporadas</span></h2>
+  <div lang="en">
+    <p>These work instantly, without an AI, and open the same card (marked <i>rule</i>). If an AI suggestion covers the same words, the AI one wins.</p>
+    <table>
+      <tr><th>Rule</th><th>Example</th><th>Language</th></tr>
+      <tr><td>Double space</td><td><code>y··volví</code> → <code>y·volví</code></td><td>both</td></tr>
+      <tr><td>Three dots</td><td><code>...</code> → <code>…</code></td><td>both</td></tr>
+      <tr><td>Space before punctuation</td><td><code>casa ,</code> → <code>casa,</code></td><td>both</td></tr>
+      <tr><td>Missing space after , ;</td><td><code>sí,claro</code> → <code>sí, claro</code></td><td>both</td></tr>
+      <tr><td>Repeated word</td><td><code>de de</code> → <code>de</code></td><td>both</td></tr>
+      <tr><td>Dialogue hyphen</td><td><code>- Ya sé</code> → <code>—Ya sé</code></td><td>Spanish</td></tr>
+      <tr><td>Space after opening raya</td><td><code>— Hola</code> → <code>—Hola</code></td><td>Spanish</td></tr>
+      <tr><td>Lowercase i</td><td><code>i think</code> → <code>I think</code></td><td>English</td></tr>
+    </table>
+  </div>
+  <div lang="es">
+    <p>Funcionan al instante, sin IA, y abren la misma tarjeta (marcada <i>regla</i>). Si una sugerencia de la IA cubre las mismas palabras, gana la de la IA.</p>
+    <table>
+      <tr><th>Regla</th><th>Ejemplo</th><th>Idioma</th></tr>
+      <tr><td>Espacio doble</td><td><code>y··volví</code> → <code>y·volví</code></td><td>ambos</td></tr>
+      <tr><td>Tres puntos</td><td><code>...</code> → <code>…</code></td><td>ambos</td></tr>
+      <tr><td>Espacio antes del signo</td><td><code>casa ,</code> → <code>casa,</code></td><td>ambos</td></tr>
+      <tr><td>Falta espacio después de , ;</td><td><code>sí,claro</code> → <code>sí, claro</code></td><td>ambos</td></tr>
+      <tr><td>Palabra repetida</td><td><code>de de</code> → <code>de</code></td><td>ambos</td></tr>
+      <tr><td>Guion de diálogo</td><td><code>- Ya sé</code> → <code>—Ya sé</code></td><td>español</td></tr>
+      <tr><td>Espacio después de la raya</td><td><code>— Hola</code> → <code>—Hola</code></td><td>español</td></tr>
+      <tr><td>i minúscula</td><td><code>i think</code> → <code>I think</code></td><td>inglés</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= REPETITIONS ================= -->
+<section id="rep">
+  <h2><span lang="en">Repetitions</span><span lang="es">Repeticiones</span></h2>
+  <div lang="en">
+    <h3>Close repetitions</h3>
+    <p>A word that appears again within the <b>repetition range</b> (50 words by default) gets a coloured background. Phrases of two to four words that repeat get one colour for the whole phrase. Short and common words (el, que, the, and…) are left out.</p>
+    <h3>Word families</h3>
+    <p>Words that share a root count as the same word: <i>cansado, cansaba, cansador, cansó</i>. ProofRender does this by cutting words down to their root with built-in rules for Spanish and English. Now and then it joins two unrelated words (casa and casar); the map lists every form it grouped, so you can see it.</p>
+    <h3>Overused words</h3>
+    <p>A family used too often in the whole text gets a dotted underline, however far apart the uses are. The limit grows with the text: 4 in a short piece, about 6 per 1,000 words.</p>
+    <h3>The map</h3>
+    <p>Click a repeated or overused word. A panel opens on the right with:</p>
+    <ul>
+      <li>the word, its colour and the count: <i>6 in text · 2 close</i>, plus <i>overused</i> when it applies;</li>
+      <li>the forms in the family: <i>cansado ×2 · cansaba ×1…</i>;</li>
+      <li>↑ ↓ to step through every use, and the position (2 / 6);</li>
+      <li>a small drawing of the whole text, line by line, with every use marked. Bright marks have another use close by; faint marks stand alone. The current one has a frame, and the shaded band shows the part on screen.</li>
+    </ul>
+    <p>Click any mark in the drawing to jump there. All uses are framed in the text while the map is open. Close it with × or <kbd>Esc</kbd>.</p>
+    <h3>Most used words</h3>
+    <p>Click the word count (bottom right) for the 25 most used families, with ● on the overused ones. Click one to open its map.</p>
+  </div>
+  <div lang="es">
+    <h3>Repeticiones cercanas</h3>
+    <p>Una palabra que vuelve a aparecer dentro del <b>rango de repetición</b> (50 palabras por defecto) se pinta con un fondo de color. Las frases de dos a cuatro palabras que se repiten llevan un solo color para toda la frase. Las palabras cortas y comunes (el, que, the, and…) quedan afuera.</p>
+    <h3>Familias de palabras</h3>
+    <p>Las palabras con la misma raíz cuentan como la misma: <i>cansado, cansaba, cansador, cansó</i>. ProofRender lo hace recortando cada palabra hasta su raíz con reglas propias para español e inglés. A veces junta dos palabras que no tienen nada que ver (casa y casar); el mapa muestra todas las formas que agrupó, así que se nota.</p>
+    <h3>Palabras sobreusadas</h3>
+    <p>Una familia que aparece demasiadas veces en todo el texto lleva un subrayado punteado, por lejos que estén. El límite crece con el texto: 4 en un texto corto, unas 6 cada 1.000 palabras.</p>
+    <h3>El mapa</h3>
+    <p>Hacé clic en una palabra repetida o sobreusada. Se abre un panel a la derecha con:</p>
+    <ul>
+      <li>la palabra, su color y la cuenta: <i>6 en el texto · 2 cerca</i>, más <i>sobreusada</i> cuando corresponde;</li>
+      <li>las formas de la familia: <i>cansado ×2 · cansaba ×1…</i>;</li>
+      <li>↑ ↓ para recorrer cada aparición, y la posición (2 / 6);</li>
+      <li>un dibujo chico de todo el texto, línea por línea, con cada aparición marcada. Las marcas brillantes tienen otra cerca; las tenues están solas. La actual lleva un marco, y la franja sombreada indica la parte que está en pantalla.</li>
+    </ul>
+    <p>Hacé clic en cualquier marca del dibujo para ir ahí. Mientras el mapa está abierto, todas las apariciones se enmarcan en el texto. Cerralo con × o <kbd>Esc</kbd>.</p>
+    <h3>Palabras más usadas</h3>
+    <p>Hacé clic en la cantidad de palabras (abajo a la derecha) para ver las 25 familias más usadas, con ● en las sobreusadas. Hacé clic en una para abrir su mapa.</p>
+  </div>
+</section>
+
+<!-- ================= TOOLBAR ================= -->
+<section id="tools">
+  <h2><span lang="en">Fiction toolbar</span><span lang="es">Barra para ficción</span></h2>
+  <div lang="en">
+    <table>
+      <tr><th>Button</th><th>What it does</th></tr>
+      <tr><td>—</td><td>Types a raya at the cursor.</td></tr>
+      <tr><td>« » &nbsp; “ ”</td><td>Puts the quotes around the selected text, or types the pair with the cursor in the middle.</td></tr>
+      <tr><td>…</td><td>Types the ellipsis character.</td></tr>
+      <tr><td>¿ ? &nbsp; ¡ !</td><td>Same as the quotes: around the selection, or an empty pair.</td></tr>
+      <tr><td>dialogue</td><td>Turns hyphens and dashes at the start of lines into rayas with no space after (<code>- Ya sé</code> → <code>—Ya sé</code>). Works on the selected lines, or on the whole text when nothing is selected.</td></tr>
+      <tr><td>quotes</td><td>Turns straight quotes into « » (Spanish) or “ ” (English), and in English straight apostrophes into ’. Selection, or whole text.</td></tr>
+    </table>
+  </div>
+  <div lang="es">
+    <table>
+      <tr><th>Botón</th><th>Qué hace</th></tr>
+      <tr><td>—</td><td>Escribe una raya donde está el cursor.</td></tr>
+      <tr><td>« » &nbsp; “ ”</td><td>Pone las comillas alrededor del texto seleccionado, o escribe el par con el cursor en el medio.</td></tr>
+      <tr><td>…</td><td>Escribe el carácter de puntos suspensivos.</td></tr>
+      <tr><td>¿ ? &nbsp; ¡ !</td><td>Igual que las comillas: alrededor de la selección, o un par vacío.</td></tr>
+      <tr><td>diálogo</td><td>Cambia guiones al principio de línea por rayas sin espacio después (<code>- Ya sé</code> → <code>—Ya sé</code>). Funciona en las líneas seleccionadas, o en todo el texto si no hay selección.</td></tr>
+      <tr><td>comillas</td><td>Cambia comillas rectas por « » (español) o “ ” (inglés), y en inglés los apóstrofos rectos por ’. Selección o todo el texto.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= FILES ================= -->
+<section id="files">
+  <h2><span lang="en">Files</span><span lang="es">Archivos</span></h2>
+  <div lang="en">
+    <h3>Download (floppy icon)</h3>
+    <table>
+      <tr><td>Text .txt</td><td>The text as it is now, plain.</td></tr>
+      <tr><td>Text .md</td><td>The same text with the .md extension.</td></tr>
+      <tr><td>Editing session .md</td><td>The text plus everything needed to keep working later: pending suggestions, the ignored list, the original and your settings. <kbd>Ctrl</kbd>+<kbd>S</kbd> downloads it too.</td></tr>
+    </table>
+    <p>Files are named after the first words of the text. A session file opens like any .md: the text comes first, and the session data sits hidden at the end inside <code>&lt;!-- proofrender … --&gt;</code>. Leave that part as it is.</p>
+    <h3>Open (folder icon)</h3>
+    <p>Opens a .txt, a .md or a session file. You can also drag a file onto the page. A session file brings back the suggestions, ignored list and original; a plain file starts clean.</p>
+    <h3>Original</h3>
+    <p><b>original</b> (top right) shows the text as it was when you last clicked <b>copy prompt</b>. <b>Restore original</b> puts it back in the editor (<kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes that).</p>
+  </div>
+  <div lang="es">
+    <h3>Descargar (ícono de disquete)</h3>
+    <table>
+      <tr><td>Texto .txt</td><td>El texto como está ahora, sin formato.</td></tr>
+      <tr><td>Texto .md</td><td>El mismo texto con extensión .md.</td></tr>
+      <tr><td>Sesión de edición .md</td><td>El texto más todo lo necesario para seguir después: sugerencias pendientes, lista de ignoradas, el original y tus ajustes. <kbd>Ctrl</kbd>+<kbd>S</kbd> también la descarga.</td></tr>
+    </table>
+    <p>Los archivos se nombran con las primeras palabras del texto. Un archivo de sesión se abre como cualquier .md: primero está el texto, y los datos de la sesión van escondidos al final dentro de <code>&lt;!-- proofrender … --&gt;</code>. Esa parte dejala como está.</p>
+    <h3>Abrir (ícono de carpeta)</h3>
+    <p>Abre un .txt, un .md o un archivo de sesión. También podés arrastrar un archivo a la página. Un archivo de sesión recupera las sugerencias, la lista de ignoradas y el original; un archivo común empieza de cero.</p>
+    <h3>Original</h3>
+    <p><b>original</b> (arriba a la derecha) muestra el texto como estaba la última vez que hiciste clic en <b>copiar prompt</b>. <b>Restaurar original</b> lo vuelve a poner en el editor (<kbd>Ctrl</kbd>+<kbd>Z</kbd> lo deshace).</p>
+  </div>
+</section>
+
+<!-- ================= SETTINGS ================= -->
+<section id="settings">
+  <h2><span lang="en">Settings</span><span lang="es">Ajustes</span></h2>
+  <div lang="en">
+    <table>
+      <tr><th>Setting</th><th>What it does</th><th>Default</th></tr>
+      <tr><td>Language</td><td>Auto follows the device. ES or EN fixes it. It changes the interface, the built-in rules, the word families and the language named in the prompt.</td><td>Auto</td></tr>
+      <tr><td>Long sentence from</td><td>Number of words that makes a sentence long.</td><td>30</td></tr>
+      <tr><td>Repetition range</td><td>How many words apart two uses still count as close.</td><td>50</td></tr>
+      <tr><td>AI suggestions · Built-in rules · Repetitions · Long sentences · Overused words</td><td>Show or hide each kind of mark. Hidden marks keep their data; switch them on again and they're back.</td><td>on</td></tr>
+      <tr><td>Clear ignored list</td><td>Forgets every suggestion you ignored.</td><td></td></tr>
+      <tr><td>New document</td><td>Empties the editor and starts clean. Download the session first if you want to keep it.</td><td></td></tr>
+    </table>
+    <p>The half-moon icon switches light and dark. The editor starts dark.</p>
+  </div>
+  <div lang="es">
+    <table>
+      <tr><th>Ajuste</th><th>Qué hace</th><th>Por defecto</th></tr>
+      <tr><td>Idioma</td><td>Auto sigue al dispositivo. ES o EN lo fijan. Cambia la interfaz, las reglas incorporadas, las familias de palabras y el idioma que se indica en el prompt.</td><td>Auto</td></tr>
+      <tr><td>Oración larga desde</td><td>Cantidad de palabras a partir de la cual una oración es larga.</td><td>30</td></tr>
+      <tr><td>Rango de repetición</td><td>A cuántas palabras de distancia dos apariciones todavía cuentan como cercanas.</td><td>50</td></tr>
+      <tr><td>Sugerencias de la IA · Reglas incorporadas · Repeticiones · Oraciones largas · Palabras sobreusadas</td><td>Muestran u ocultan cada tipo de marca. Las marcas ocultas conservan sus datos; al volver a activarlas, reaparecen.</td><td>activadas</td></tr>
+      <tr><td>Vaciar lista de ignoradas</td><td>Olvida todas las sugerencias que ignoraste.</td><td></td></tr>
+      <tr><td>Documento nuevo</td><td>Vacía el editor y empieza de cero. Si querés conservar el texto, descargá la sesión antes.</td><td></td></tr>
+    </table>
+    <p>El ícono de media luna cambia entre claro y oscuro. El editor arranca en oscuro.</p>
+  </div>
+</section>
+
+<!-- ================= KEYS ================= -->
+<section id="keys">
+  <h2><span lang="en">Keyboard</span><span lang="es">Teclado</span></h2>
+  <table>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td><span lang="en">Accept the open suggestion</span><span lang="es">Aceptar la sugerencia abierta</span></td></tr>
+    <tr><td><kbd>Esc</kbd></td><td><span lang="en">Close the card, a window, or the map</span><span lang="es">Cerrar la tarjeta, una ventana o el mapa</span></td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td><span lang="en">Download the editing session</span><span lang="es">Descargar la sesión de edición</span></td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td><span lang="en">Undo, including accepted suggestions</span><span lang="es">Deshacer, también las sugerencias aceptadas</span></td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td><span lang="en">Moving the cursor onto an underline opens its card</span><span lang="es">Al mover el cursor sobre un subrayado se abre su tarjeta</span></td></tr>
+  </table>
+  <p class="dim"><span lang="en">On a Mac, use ⌘ in place of Ctrl.</span><span lang="es">En Mac, usá ⌘ en lugar de Ctrl.</span></p>
+</section>
+
+<!-- ================= TROUBLE ================= -->
+<section id="trouble">
+  <h2><span lang="en">Problems</span><span lang="es">Problemas</span></h2>
+  <div lang="en">
+    <table>
+      <tr><th>Problem</th><th>What to do</th></tr>
+      <tr><td>“Could not read that answer”</td><td>Make sure you copied the whole answer, from <code>[</code> to <code>]</code>. If the AI wrote a long explanation instead of a list, ask it again for “only the JSON list”.</td></tr>
+      <tr><td>Many unplaced</td><td>You edited the text after copying the prompt, or the AI changed the quotes. Copy the prompt again and paste the new answer.</td></tr>
+      <tr><td>The font looks different</td><td>No internet connection; the page uses your system's monospace font. Everything else works.</td></tr>
+      <tr><td>My text is gone</td><td>It lives in the browser where you wrote it. A different browser, a private window or clearing browsing data starts empty. Keep session downloads of anything important.</td></tr>
+      <tr><td>Two unrelated words in one family</td><td>The root rules joined them (casa / casar). Look at the forms listed in the map and judge by eye.</td></tr>
+      <tr><td>Too many repetition colours</td><td>Lower the repetition range in Settings, or switch Repetitions off while you work on other things.</td></tr>
+    </table>
+  </div>
+  <div lang="es">
+    <table>
+      <tr><th>Problema</th><th>Qué hacer</th></tr>
+      <tr><td>«No pude leer esa respuesta»</td><td>Fijate de haber copiado la respuesta completa, de <code>[</code> a <code>]</code>. Si la IA escribió una explicación larga en lugar de una lista, pedile de nuevo «solo la lista JSON».</td></tr>
+      <tr><td>Muchas sin ubicar</td><td>Editaste el texto después de copiar el prompt, o la IA cambió las comillas. Copiá el prompt otra vez y pegá la respuesta nueva.</td></tr>
+      <tr><td>La fuente se ve distinta</td><td>No hay conexión; la página usa la fuente monoespaciada del sistema. Todo lo demás funciona.</td></tr>
+      <tr><td>Desapareció mi texto</td><td>Vive en el navegador donde lo escribiste. Otro navegador, una ventana privada o borrar los datos de navegación arrancan vacíos. Guardá descargas de sesión de todo lo importante.</td></tr>
+      <tr><td>Dos palabras sin relación en una familia</td><td>Las reglas de raíz las juntaron (casa / casar). Mirá las formas que lista el mapa y decidí a ojo.</td></tr>
+      <tr><td>Demasiados colores de repetición</td><td>Bajá el rango de repetición en Ajustes, o desactivá Repeticiones mientras trabajás en otra cosa.</td></tr>
+    </table>
+  </div>
+</section>
+
+</main>
+<footer>ProofRender · <span lang="en">Reference for index.html</span><span lang="es">Referencia de index.html</span></footer>
+
+<script>
+(function(){
+  var r = document.documentElement;
+  // logo from the favicon
+  document.getElementById('logo').src = document.querySelector('link[rel=icon]').href;
+  function dev(){ return ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'; }
+  function setLang(pick){
+    r.dataset.pick = pick;
+    var L = pick === 'auto' ? dev() : pick;
+    r.dataset.lang = L; r.lang = L;
+    document.querySelectorAll('#langSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.l === pick); });
+    try { localStorage.setItem('proofrender-ref-lang', pick); } catch(e){}
+  }
+  document.querySelectorAll('#langSeg button').forEach(function(b){ b.onclick = function(){ setLang(b.dataset.l); }; });
+  setLang(r.dataset.pick || 'auto');
+  document.getElementById('themeBtn').onclick = function(){
+    var t = r.dataset.theme === 'dark' ? 'light' : 'dark'; r.dataset.theme = t;
+    try { localStorage.setItem('proofrender-ref-theme', t); } catch(e){}
+  };
+})();
+</script>
+</body>
+</html>
