@@ -16,7 +16,7 @@ It runs in the browser: open the page and start writing. There is nothing to ins
 
 ### What it does
 
-- **AI corrections you control.** Copy the prompt, paste it into Claude, Gemini, ChatGPT or any other AI, and paste the answer back. Each correction appears as an underline on the exact word, comma or space that changes. Click it, read the explanation, then Accept or Ignore.
+- **AI corrections you control.** Copy the prompt, paste it into Claude, Gemini, ChatGPT or any other AI, and paste the answer back. Each correction appears as an underline on the exact word, comma or space that changes. Click it, read the explanation, then Accept or Ignore. The AI writes each explanation in the language of your text.
 - **Three colours.** Red for errors (spelling, accents, grammar), amber for punctuation and typography, blue for style.
 - **Built-in rules.** Double spaces, `...` → `…`, spaces before punctuation, repeated words, dialogue hyphens → raya (—), and more. Instant, with no AI.
 - **Repetitions and word families.** Words repeated close together share a colour. Words with the same root count as one: *cansado, cansaba, cansador*.
@@ -27,11 +27,12 @@ It runs in the browser: open the page and start writing. There is nothing to ins
 - **Files.** Download the text as .txt or .md, or the whole editing session (text, pending suggestions, ignored list, original) to continue later.
 - **Spanish and English.** The interface and the rules follow your device's language, or the one you choose.
 - **Dark and light.** Dark by default.
+- **Keyboard shortcuts.** Accept, ignore, move between suggestions and more. Press Ctrl + K to see them all.
 
 ### How to use it
 
 1. Open ProofRender and write or paste your text.
-2. Click **copy for corrections** and paste it into your AI.
+2. Click **copy for corrections**. A menu opens with Claude, Gemini, ChatGPT, DeepSeek, Copilot and Grok: pick one, it opens in a new tab, and paste the prompt there.
 3. Copy the AI's whole answer, click **paste AI result**, paste it and click **Apply**.
 4. Click the underlines, or the coloured counters at the bottom right, to go through the corrections.
 
@@ -55,7 +56,7 @@ Funciona en el navegador: abrís la página y empezás a escribir. No hay nada q
 
 ### Qué hace
 
-- **Correcciones de IA que controlás vos.** Copiá el prompt, pegalo en Claude, Gemini, ChatGPT o cualquier otra IA, y pegá la respuesta. Cada corrección aparece subrayada justo en la palabra, la coma o el espacio que cambia. Hacé clic, leé la explicación y elegí Aceptar o Ignorar.
+- **Correcciones de IA que controlás vos.** Copiá el prompt, pegalo en Claude, Gemini, ChatGPT o cualquier otra IA, y pegá la respuesta. Cada corrección aparece subrayada justo en la palabra, la coma o el espacio que cambia. Hacé clic, leé la explicación y elegí Aceptar o Ignorar. La IA escribe cada explicación en el idioma de tu texto.
 - **Tres colores.** Rojo para errores (ortografía, tildes, gramática), ámbar para puntuación y tipografía, azul para estilo.
 - **Reglas incorporadas.** Espacios dobles, `...` → `…`, espacios antes de los signos, palabras repetidas, guiones de diálogo → raya (—), y más. Al instante, sin IA.
 - **Repeticiones y familias de palabras.** Las palabras repetidas cerca comparten un color. Las que tienen la misma raíz cuentan como una: *cansado, cansaba, cansador*.
@@ -66,11 +67,12 @@ Funciona en el navegador: abrís la página y empezás a escribir. No hay nada q
 - **Archivos.** Descargá el texto en .txt o .md, o la sesión de edición completa (texto, sugerencias pendientes, ignoradas, original) para seguir después.
 - **Español e inglés.** La interfaz y las reglas siguen el idioma de tu dispositivo, o el que elijas.
 - **Oscuro y claro.** Oscuro por defecto.
+- **Atajos de teclado.** Aceptar, ignorar, pasar de una sugerencia a otra y más. Apretá Ctrl + K para verlos todos.
 
 ### Cómo se usa
 
 1. Abrí ProofRender y escribí o pegá tu texto.
-2. Hacé clic en **copiar para corregir** y pegalo en tu IA.
+2. Hacé clic en **copiar para corregir**. Se abre un menú con Claude, Gemini, ChatGPT, DeepSeek, Copilot y Grok: elegí uno, se abre en una pestaña nueva, y pegá ahí el prompt.
 3. Copiá la respuesta completa de la IA, hacé clic en **pegar resultado de IA**, pegala y hacé clic en **Aplicar**.
 4. Hacé clic en los subrayados, o en los contadores de colores de abajo a la derecha, para recorrer las correcciones.
 

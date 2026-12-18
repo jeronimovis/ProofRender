@@ -122,6 +122,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .ulist .it div{line-height:1.55}
 .ulist .it small{color:var(--dim)}
 .msg{color:var(--dim);margin-top:10px;min-height:1em}
+.keys{width:100%;border-collapse:collapse}
+.keys td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.keys td:first-child{white-space:nowrap;width:1%;padding-right:22px}
+.keys kbd{font:inherit;font-size:11.5px;border:1px solid var(--line);padding:1px 6px;margin-right:3px;color:var(--fg)}
+.keys tr.sec td{color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;padding-top:14px;border-bottom:1px solid var(--fg)}
 .keep{margin-right:auto;display:flex;align-items:center;gap:7px;color:var(--dim);cursor:pointer}
 .keep input{accent-color:var(--fg)}
 
@@ -275,6 +280,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   <div class="ft"><button class="btn" id="dropUnplaced" data-t="discardAll"></button><button class="btn pri" data-close data-t="close"></button></div>
 </div></div>
 
+<div class="modal" id="keysModal"><div class="box" style="width:min(520px,100%)">
+  <div class="hd"><span data-t="keysTitle"></span><button class="x btn" data-close>×</button></div>
+  <div class="bd"><table class="keys" id="keysTable"></table></div>
+</div></div>
+
 <input type="file" id="fileIn" accept=".md,.txt,text/plain,text/markdown" hidden>
 <div id="toast"></div>
 <div id="drop"></div>
@@ -301,7 +311,7 @@ const T = {
   aiPick:'Prompt copied. Paste it into:', aiFail:'Could not copy the prompt.', tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
   language:'Language', auto:'Auto', longFrom:'Long sentence from', repRange:'Repetition range', wordsU:'words',
   sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words',
-  clearIgn:'Clear ignored list', newDoc:'New document', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions',
+  clearIgn:'Clear ignored list', newDoc:'New document', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use)', kGen:'General', kCopy:'Copy for corrections and open the AI menu', kSave:'Download the editing session', kUndo:'Undo, accepted suggestions included', kEsc:'Close the card, a window or the map', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
   origTitle:'Original text', restore:'Restore original', unplacedTitle:"Couldn't place these", discardAll:'Discard all', discard:'Discard',
   unsaved:'Unsaved', saved:'Saved in this browser', word:'word', words:'words', unplaced:'{0} unplaced', waiting:'+{0} waiting',
   famStatus:'“{0}”{1} ×{2} in text, {3} close', family:' family', inText:'{0} in text · {1} close', overused:'overused',
@@ -329,7 +339,7 @@ const T = {
   aiPick:'Prompt copiado. Pegalo en:', aiFail:'No se pudo copiar el prompt.', tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
   language:'Idioma', auto:'Auto', longFrom:'Oración larga desde', repRange:'Rango de repetición', wordsU:'palabras',
   sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas',
-  clearIgn:'Vaciar lista de ignoradas', newDoc:'Documento nuevo', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales',
+  clearIgn:'Vaciar lista de ignoradas', newDoc:'Documento nuevo', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior)', kGen:'General', kCopy:'Copiar para corregir y abrir el menú de IA', kSave:'Descargar la sesión de edición', kUndo:'Deshacer, también las sugerencias aceptadas', kEsc:'Cerrar la tarjeta, una ventana o el mapa', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
   origTitle:'Texto original', restore:'Restaurar original', unplacedTitle:'No se pudieron ubicar', discardAll:'Descartar todas', discard:'Descartar',
   unsaved:'Sin guardar', saved:'Guardado en este navegador', word:'palabra', words:'palabras', unplaced:'{0} sin ubicar', waiting:'+{0} en espera',
   famStatus:'«{0}»{1} ×{2} en el texto, {3} cerca', family:' (familia)', inText:'{0} en el texto · {1} cerca', overused:'sobreusada',
@@ -845,10 +855,52 @@ card.querySelector('.ig').onclick = ignore;
 card.querySelector('.x').onclick = hideCard;
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape'){ if (card.style.display !== 'block' && !$$('.modal.on').length && !$$('.pop').some(x => x.style.display === 'block')) closeMap(); hideCard(); closeAll(); }
-  if (card.style.display === 'block' && (e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); accept(); }
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){ e.preventDefault(); download('session'); }
+  const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
+  if (e.getModifierState && e.getModifierState('AltGraph')) return;
+  if (card.style.display === 'block' && mod && e.key === 'Enter'){ e.preventDefault(); e.shiftKey ? ignore() : accept(); return; }
+  if (mod && !e.shiftKey && k === 's'){ e.preventDefault(); download('session'); return; }
+  if (mod && !e.shiftKey && !e.altKey && k === 'k'){ e.preventDefault(); toggleKeys(); return; }
+  if (mod && e.shiftKey && k === 'l'){ e.preventDefault(); $('#copyPrompt').click(); return; }
+  if (e.altKey && !mod && (e.key === 'ArrowDown' || e.key === 'ArrowUp')){
+    e.preventDefault();
+    const dir = e.key === 'ArrowDown' ? 1 : -1;
+    if (mapKey) jumpOcc(mapIdx + dir); else stepSug(dir);
+  }
 });
 window.addEventListener('resize', () => { autosize(); const s = current(); if (s) showCard(s); if (mapKey) drawMap(); });
+
+/* next / previous suggestion of any colour */
+function stepSug(dir){
+  if (!placed.length){ toast(t('nothingHere')); return; }
+  const cur = current(), pos = cur ? cur.ms : ta.selectionStart;
+  const list = placed.slice().sort((a, b) => a.ms - b.ms);
+  let n = dir > 0 ? list.find(p => p.ms > pos) : [...list].reverse().find(p => p.ms < pos);
+  if (!n) n = dir > 0 ? list[0] : list[list.length - 1];
+  ta.focus(); ta.setSelectionRange(n.ms, n.ms); showCard(n);
+  const el = bd.querySelector(`[data-s="${CSS.escape(String(n.id))}"]`);
+  if (el){ const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > window.innerHeight - 200){ window.scrollBy({ top: r.top - window.innerHeight / 3 }); showCard(n); } }
+}
+/* keyboard shortcuts list (Ctrl + K) */
+function toggleKeys(){
+  if ($('#keysModal').classList.contains('on')){ closeAll(); return; }
+  const C = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl';
+  const kb = (...ks) => ks.map(x => `<kbd>${x}</kbd>`).join('+');
+  const rows = [
+    ['sec', t('kSug')],
+    [kb(C, 'Enter'), t('kAcc')],
+    [kb(C, 'Shift', 'Enter'), t('kIgn')],
+    [kb('Alt', '↓') + ' ' + kb('Alt', '↑'), t('kNav')],
+    [kb('←') + kb('→') + kb('↑') + kb('↓'), t('kArrows')],
+    ['sec', t('kGen')],
+    [kb(C, 'Shift', 'L'), t('kCopy')],
+    [kb(C, 'S'), t('kSave')],
+    [kb(C, 'Z'), t('kUndo')],
+    [kb('Esc'), t('kEsc')],
+    [kb(C, 'K'), t('kKeys')]
+  ];
+  $('#keysTable').innerHTML = rows.map(([a, b]) => a === 'sec' ? `<tr class="sec"><td colspan="2">${b}</td></tr>` : `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+  openModal('#keysModal');
+}
 
 /* ---------- repetition map ---------- */
 let charW = 0, mapGeom = null, rafMap = 0;
