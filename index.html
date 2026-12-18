@@ -195,11 +195,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
     <button class="ic" id="openBtn" data-tt="tOpen">
       <svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg></button>
     <button class="ic" id="saveBtn" data-tt="tDownload">
-      <svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3"/><path d="M8 21v-7h8v7"/></svg></button>
+      <svg viewBox="0 0 24 24"><path d="M4 4h12.5L20 7.5V20H4z"/><path d="M8 4v4.5h7V4"/><path d="M7.5 20v-5.5h9V20"/></svg></button>
     <button class="ic" id="setBtn" data-tt="tSettings">
       <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><path d="M14 5v4M8 15v4"/></svg></button>
     <button class="ic" id="themeBtn" data-tt="tTheme">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 5v14" /><path d="M12 5a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+    <a class="ic" id="helpBtn" href="reference.html" target="_blank" rel="noopener" data-tt="tHelp">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7"/><circle cx="12" cy="17.2" r=".6" fill="currentColor" stroke="none"/></svg></a>
     <span id="status"></span>
   </div>
   <div class="grp">
@@ -283,7 +285,7 @@ const T = {
   copyPrompt:'copy prompt', tCopy:'Copy the prompt with your text, to paste into an AI',
   pasteResult:'paste result', pasteTitle:"Paste the AI's answer", original:'original', tOrig:'See the text as it was when you copied the prompt',
   placeholder:'Write or paste your text here.', close:'Close', closeEsc:'Close (Esc)', accept:'Accept', ignore:'Ignore',
-  tOpen:'Open .txt / .md / session', tDownload:'Download', tSettings:'Settings', tTheme:'Light / dark',
+  tOpen:'Open .txt / .md / session', tDownload:'Download', tSettings:'Settings', tTheme:'Light / dark', tHelp:'Help (reference)',
   tWaiting:'Suggestions on the same words as another one. They appear once you accept or ignore that one.',
   tUnplaced:"Suggestions that couldn't be placed in the text", tErr:'Errors — click for next', tPunct:'Punctuation & typography — click for next',
   tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
@@ -311,7 +313,7 @@ const T = {
   copyPrompt:'copiar prompt', tCopy:'Copiar el prompt con tu texto, para pegarlo en una IA',
   pasteResult:'pegar resultado', pasteTitle:'Pegá la respuesta de la IA', original:'original', tOrig:'Ver el texto como estaba cuando copiaste el prompt',
   placeholder:'Escribí o pegá tu texto acá.', close:'Cerrar', closeEsc:'Cerrar (Esc)', accept:'Aceptar', ignore:'Ignorar',
-  tOpen:'Abrir .txt / .md / sesión', tDownload:'Descargar', tSettings:'Ajustes', tTheme:'Claro / oscuro',
+  tOpen:'Abrir .txt / .md / sesión', tDownload:'Descargar', tSettings:'Ajustes', tTheme:'Claro / oscuro', tHelp:'Ayuda (referencia)',
   tWaiting:'Sugerencias sobre las mismas palabras que otra. Aparecen cuando aceptás o ignorás esa.',
   tUnplaced:'Sugerencias que no se pudieron ubicar en el texto', tErr:'Errores — clic para el siguiente', tPunct:'Puntuación y tipografía — clic para el siguiente',
   tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
