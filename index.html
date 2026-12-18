@@ -303,7 +303,7 @@ const T = {
   origTitle:'Original text', restore:'Restore original', unplacedTitle:"Couldn't place these", discardAll:'Discard all', discard:'Discard',
   unsaved:'Unsaved', saved:'Saved in this browser', word:'word', words:'words', unplaced:'{0} unplaced', waiting:'+{0} waiting',
   famStatus:'“{0}”{1} ×{2} in text, {3} close', family:' family', inText:'{0} in text · {1} close', overused:'overused',
-  error:'Error', punct:'Punctuation', style:'Style', rule:'rule',
+  error:'Error', punct:'Punctuation', style:'Style', rule:'rule', ty_spelling:'spelling', ty_grammar:'grammar', ty_punctuation:'punctuation', ty_typography:'typography', ty_repetition:'repetition', ty_wording:'wording', ty_spacing:'spacing',
   mostUsed:'Most used · overused from {0}', noRep:'No repeated words yet',
   nothingHere:'Nothing here', nothingChange:'Nothing to change', done:'Done', needText:'Write or paste some text first',
   copied:'Prompt copied — paste it into your AI', noCopy:'Could not copy', noList:'No JSON list found.',
@@ -331,7 +331,7 @@ const T = {
   origTitle:'Texto original', restore:'Restaurar original', unplacedTitle:'No se pudieron ubicar', discardAll:'Descartar todas', discard:'Descartar',
   unsaved:'Sin guardar', saved:'Guardado en este navegador', word:'palabra', words:'palabras', unplaced:'{0} sin ubicar', waiting:'+{0} en espera',
   famStatus:'«{0}»{1} ×{2} en el texto, {3} cerca', family:' (familia)', inText:'{0} en el texto · {1} cerca', overused:'sobreusada',
-  error:'Error', punct:'Puntuación', style:'Estilo', rule:'regla',
+  error:'Error', punct:'Puntuación', style:'Estilo', rule:'regla', ty_spelling:'ortografía', ty_grammar:'gramática', ty_punctuation:'puntuación', ty_typography:'tipografía', ty_repetition:'repetición', ty_wording:'redacción', ty_spacing:'espaciado',
   mostUsed:'Más usadas · sobreusada desde {0}', noRep:'Todavía no hay palabras repetidas',
   nothingHere:'No hay nada acá', nothingChange:'No hay nada para cambiar', done:'Listo', needText:'Primero escribí o pegá un texto',
   copied:'Prompt copiado — pegalo en tu IA', noCopy:'No se pudo copiar', noList:'No encontré una lista JSON.',
@@ -755,7 +755,7 @@ function showCard(sug){
   if (!el){ hideCard(); return; }
   const r = el.getBoundingClientRect();
   card.querySelector('.hd i').style.background = `var(--${sug.severity === 'error' ? 'err' : sug.severity})`;
-  card.querySelector('.lbl').textContent = t(sug.severity) + (sug.type ? ' · ' + sug.type : '') + (sug.source === 'rule' ? ' · ' + t('rule') : '');
+  card.querySelector('.lbl').textContent = t(sug.severity) + (sug.type ? ' · ' + (T[L()]['ty_' + sug.type.toLowerCase()] || sug.type) : '') + (sug.source === 'rule' ? ' · ' + t('rule') : '');
   card.querySelector('.note').textContent = sug.note || '';
   // the phrase for context (dim), with the change marked inside it
   const c = sug.cp, wsOnly = !(c.mf + c.mr).trim(), sp = x => wsOnly ? esc(x).replace(/ /g, '·') : esc(x);
@@ -993,17 +993,16 @@ $('#fixQuotes').onclick = () => transformScope(t => {
 
 /* AI prompt */
 function buildPrompt(){
-  const es = L() === 'es';
-  const LN = es ? 'Spanish' : 'English';
   const ign = state.ignored.filter(k => k.startsWith('a|')).map(k => { const [, f, r] = k.split('|'); return `- "${f}" → "${r}"`; });
-  return `You are a careful proofreader. The text below is in ${LN}.
+  return `You are a careful proofreader. First identify the language of the text below. Write every "note" in that same language.
 
-Find typos, spelling mistakes${es ? ' (including missing or wrong accents and ¿ ¡)' : ''}, grammar and agreement errors, and punctuation problems. Flag obvious repetitions and clumsy wording too, but only sparingly.
+Find typos, spelling mistakes (including missing or wrong accents), grammar and agreement errors, and punctuation problems. Flag obvious repetitions and clumsy wording too, but only sparingly.
 
-This may be fiction. Respect the author's voice, dialogue, slang, regional usage${es ? ' (for example voseo)' : ''} and anything that looks deliberately non-standard. Do not rewrite for style. Do not change the meaning.${es ? '\nFor dialogue, follow RAE rules for the raya (—).' : ''}
+This may be fiction. Respect the author's voice, dialogue, slang, regional usage (for example voseo in Rioplatense Spanish) and anything that looks deliberately non-standard. Do not rewrite for style. Do not change the meaning.
+If the text is in Spanish, follow RAE rules for the raya (—) in dialogue and for ¿ ¡.
 
 Return ONLY a JSON array, with no commentary before or after it. One object per problem:
-{"find": "...", "replace": "...", "type": "spelling|grammar|punctuation|typography|repetition|wording", "severity": "error|punct|style", "note": "short explanation in ${LN}"}
+{"find": "...", "replace": "...", "type": "spelling|grammar|punctuation|typography|repetition|wording", "severity": "error|punct|style", "note": "short explanation, in the language of the text"}
 
 Rules for "find":
 - Copy it EXACTLY from the text, character for character (same accents, quotes, dashes and spaces).
