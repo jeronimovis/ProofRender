@@ -12,7 +12,7 @@
 
 ProofRender is a minimal proofreading editor for writers. It works with any AI you already use: you copy a prompt, paste the AI's answer back, and go through the corrections one by one, accepting the ones you want and ignoring the ones you wrote that way on purpose. It also finds repetitions, long sentences and overused words on its own, without an AI.
 
-It is a single HTML file. It runs in the browser, needs no account or installation, and keeps your text in your own browser.
+It runs in the browser: open the page and start writing. There is nothing to install and no account to create, and your text stays in your own browser.
 
 ### What it does
 
@@ -45,15 +45,13 @@ The full guide is in the [reference](https://jeronimovis.github.io/ProofRender/r
 | `reference.html` | The reference, in English and Spanish |
 | `assets/logo.svg` | The logo |
 
-To use it offline, download `index.html` and open it in your browser. Only the font needs a connection.
-
 ---
 
 ## Español
 
 ProofRender es un editor minimalista para corregir textos, pensado para quien escribe. Funciona con cualquier IA que ya uses: copiás un prompt, pegás de vuelta la respuesta de la IA y recorrés las correcciones una por una, aceptando las que querés e ignorando lo que escribiste así a propósito. Además encuentra repeticiones, oraciones largas y palabras sobreusadas por su cuenta, sin IA.
 
-Es un solo archivo HTML. Funciona en el navegador, no necesita cuenta ni instalación, y guarda tu texto en tu propio navegador.
+Funciona en el navegador: abrís la página y empezás a escribir. No hay nada que instalar ni cuenta que crear, y tu texto queda en tu propio navegador.
 
 ### Qué hace
 
@@ -85,8 +83,6 @@ La guía completa está en la [referencia](https://jeronimovis.github.io/ProofRe
 | `index.html` | El editor |
 | `reference.html` | La referencia, en inglés y español |
 | `assets/logo.svg` | El logo |
-
-Para usarlo sin conexión, descargá `index.html` y abrilo en tu navegador. Solo la fuente necesita internet.
 
 ---
 
