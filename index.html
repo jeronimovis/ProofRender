@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProofRender</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2226%22%20fill%3D%22%2324282d%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%2253%22%20height%3D%2253%22%20rx%3D%224%22%20fill%3D%22%23e9e7e2%22/%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M30.8%2028.6H47.2C54.6%2028.6%2058.6%2032.2%2058.6%2037.4C58.6%2042.8%2054.4%2046.2%2047.2%2046.2H42.6V57.2L46.6%2058.1V58.9H30.8V58.1L34.1%2057.2V30.3L30.8%2029.4ZM42.6%2030.3V44.5H46.2C50%2044.5%2050.4%2041.2%2050.4%2037.4C50.4%2033.6%2050%2030.3%2046.2%2030.3Z%22%20fill%3D%22%2324282d%22/%3E%3Cpath%20d%3D%22M82.2%2021.2H102M82.2%2036.8H102M82.2%2052.2H102M82.2%2067.8H102M21.2%2083.2H102M21.2%2098.8H46%22%20stroke%3D%22%23e9e7e2%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.82%22/%3E%3Crect%20x%3D%2253%22%20y%3D%2295.55%22%20width%3D%226.5%22%20height%3D%226.5%22%20rx%3D%221%22%20fill%3D%22%23e5737a%22/%3E%3Crect%20x%3D%2263%22%20y%3D%2295.55%22%20width%3D%226.5%22%20height%3D%226.5%22%20rx%3D%221%22%20fill%3D%22%23e5737a%22%20opacity%3D%220.6%22/%3E%3Crect%20x%3D%2273%22%20y%3D%2295.55%22%20width%3D%226.5%22%20height%3D%226.5%22%20rx%3D%221%22%20fill%3D%22%23e5737a%22%20opacity%3D%220.3%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#191919">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="ProofRender">
 <style>
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-400-italic.woff2) format("woff2")}
 :root{
   --font:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
@@ -372,7 +376,7 @@ const T = {
   dialogue:'dialogue', tDialogue:'Turn hyphens at line start into rayas (selection, or whole text)',
   quotes:'quotes', tQuotes:'Turn straight quotes into « » or “ ” (selection, or whole text)',
   copyPrompt:'copy for corrections', tCopy:'Copy the prompt with your text, to paste into an AI',
-  pasteResult:'paste AI result', pasteTitle:"Paste the AI's answer", original:'original', tOrig:'See the text as it was when you copied the prompt',
+  pasteResult:'paste AI result', pasteTitle:"Paste the AI's answer",
   placeholder:'Write or paste your text here.', close:'Close', closeEsc:'Close (Esc)', accept:'Accept', ignore:'Ignore',
   tOpen:'Open .txt / .md / session', tDownload:'Download', tSettings:'Settings', tTheme:'Light / dark', tHelp:'Help (reference)',
   tWaiting:'Suggestions on the same words as another one. They appear once you accept or ignore that one.',
@@ -380,17 +384,17 @@ const T = {
   aiPick:'Prompt copied. Paste it into:', aiFail:'Could not copy the prompt.', tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
   language:'Interface language', auto:'Auto', longFrom:'Long sentence from', repRange:'Repetition range', wordsU:'words',
   sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words',
-  clearIgn:'Clear ignored list', newDoc:'New document', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use)', kGen:'General', kCopy:'Copy for corrections and open the AI menu', kSave:'Download the editing session', kUndo:'Undo, accepted suggestions included', kEsc:'Close the card, a window or the map', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
-  origTitle:'Original text', restore:'Restore original', unplacedTitle:"Couldn't place these", discardAll:'Discard all', discard:'Discard',
+  clearIgn:'Clear ignored list', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use)', kGen:'General', kCopy:'Copy for corrections and open the AI menu', kSave:'Download the editing session', kUndo:'Undo, accepted suggestions included', kEsc:'Close the card, a window or the map', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
+  unplacedTitle:"Couldn't place these", discardAll:'Discard all', discard:'Discard',
   unsaved:'Unsaved', saved:'Saved in this browser', word:'word', words:'words', unplaced:'{0} unplaced', waiting:'+{0} waiting',
   famStatus:'“{0}”{1} ×{2} in text, {3} close', family:' family', inText:'{0} in text · {1} close', overused:'overused',
   error:'Error', punct:'Punctuation', style:'Style', rule:'rule', ty_spelling:'spelling', ty_grammar:'grammar', ty_punctuation:'punctuation', ty_typography:'typography', ty_repetition:'repetition', ty_wording:'wording', ty_spacing:'spacing',
   mostUsed:'Most used · overused from {0}', noRep:'No repeated words yet',
   nothingHere:'Nothing here', nothingChange:'Nothing to change', done:'Done', needText:'Write or paste some text first',
-  copied:'Prompt copied — paste it into your AI', noCopy:'Could not copy', noList:'No JSON list found.',
+  noList:'No JSON list found.',
   cantRead:'Could not read that answer: ', notList:'The answer is not a list.',
   loaded:'{0} suggestions loaded', loaded1:'1 suggestion loaded', wtN:' · {0} waiting', unN:' · {0} unplaced', skN:' · {0} skipped',
-  noOrig:'No original yet — it is saved when you click copy for corrections', cRestore:'Replace the current text with the original?',
+ 
   cClearIgn:'Forget all ignored suggestions?', ignCleared:'Ignored list cleared',
   cNew:'Start a new document? Download the session first if you want to keep it.', downloaded:'Downloaded {0}',
   cReplace:'Replace the current text with “{0}”?', damaged:'Session data was damaged — loaded the text only', opened:'Opened {0}',
@@ -417,7 +421,7 @@ const T = {
   dialogue:'diálogo', tDialogue:'Cambiar guiones al principio de línea por rayas (selección o todo el texto)',
   quotes:'comillas', tQuotes:'Cambiar comillas rectas por « » o “ ” (selección o todo el texto)',
   copyPrompt:'copiar para corregir', tCopy:'Copiar el prompt con tu texto, para pegarlo en una IA',
-  pasteResult:'pegar resultado de IA', pasteTitle:'Pegá la respuesta de la IA', original:'original', tOrig:'Ver el texto como estaba cuando copiaste el prompt',
+  pasteResult:'pegar resultado de IA', pasteTitle:'Pegá la respuesta de la IA',
   placeholder:'Escribí o pegá tu texto acá.', close:'Cerrar', closeEsc:'Cerrar (Esc)', accept:'Aceptar', ignore:'Ignorar',
   tOpen:'Abrir .txt / .md / sesión', tDownload:'Descargar', tSettings:'Ajustes', tTheme:'Claro / oscuro', tHelp:'Ayuda (referencia)',
   tWaiting:'Sugerencias sobre las mismas palabras que otra. Aparecen cuando aceptás o ignorás esa.',
@@ -425,17 +429,17 @@ const T = {
   aiPick:'Prompt copiado. Pegalo en:', aiFail:'No se pudo copiar el prompt.', tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
   language:'Idioma de la interfaz', auto:'Auto', longFrom:'Oración larga desde', repRange:'Rango de repetición', wordsU:'palabras',
   sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas',
-  clearIgn:'Vaciar lista de ignoradas', newDoc:'Documento nuevo', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior)', kGen:'General', kCopy:'Copiar para corregir y abrir el menú de IA', kSave:'Descargar la sesión de edición', kUndo:'Deshacer, también las sugerencias aceptadas', kEsc:'Cerrar la tarjeta, una ventana o el mapa', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
-  origTitle:'Texto original', restore:'Restaurar original', unplacedTitle:'No se pudieron ubicar', discardAll:'Descartar todas', discard:'Descartar',
+  clearIgn:'Vaciar lista de ignoradas', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior)', kGen:'General', kCopy:'Copiar para corregir y abrir el menú de IA', kSave:'Descargar la sesión de edición', kUndo:'Deshacer, también las sugerencias aceptadas', kEsc:'Cerrar la tarjeta, una ventana o el mapa', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
+  unplacedTitle:'No se pudieron ubicar', discardAll:'Descartar todas', discard:'Descartar',
   unsaved:'Sin guardar', saved:'Guardado en este navegador', word:'palabra', words:'palabras', unplaced:'{0} sin ubicar', waiting:'+{0} en espera',
   famStatus:'«{0}»{1} ×{2} en el texto, {3} cerca', family:' (familia)', inText:'{0} en el texto · {1} cerca', overused:'sobreusada',
   error:'Error', punct:'Puntuación', style:'Estilo', rule:'regla', ty_spelling:'ortografía', ty_grammar:'gramática', ty_punctuation:'puntuación', ty_typography:'tipografía', ty_repetition:'repetición', ty_wording:'redacción', ty_spacing:'espaciado',
   mostUsed:'Más usadas · sobreusada desde {0}', noRep:'Todavía no hay palabras repetidas',
   nothingHere:'No hay nada acá', nothingChange:'No hay nada para cambiar', done:'Listo', needText:'Primero escribí o pegá un texto',
-  copied:'Prompt copiado — pegalo en tu IA', noCopy:'No se pudo copiar', noList:'No encontré una lista JSON.',
+  noList:'No encontré una lista JSON.',
   cantRead:'No pude leer esa respuesta: ', notList:'La respuesta no es una lista.',
   loaded:'{0} sugerencias cargadas', loaded1:'1 sugerencia cargada', wtN:' · {0} en espera', unN:' · {0} sin ubicar', skN:' · {0} salteadas',
-  noOrig:'Todavía no hay original — se guarda cuando usás copiar para corregir', cRestore:'¿Reemplazar el texto actual por el original?',
+ 
   cClearIgn:'¿Olvidar todas las sugerencias ignoradas?', ignCleared:'Lista de ignoradas vaciada',
   cNew:'¿Empezar un documento nuevo? Si querés conservar este, descargá la sesión primero.', downloaded:'Descargado: {0}',
   cReplace:'¿Reemplazar el texto actual por «{0}»?', damaged:'Los datos de la sesión estaban dañados — cargué solo el texto', opened:'Abierto: {0}',
@@ -980,9 +984,9 @@ function updateBars(){
   $$('.count').forEach(b => { const n = c[b.dataset.sev] || 0; b.dataset.n = n; b.querySelector('span').textContent = n; });
   const w = (ta.value.match(WORD_RE) || []).length;
   $('#words').textContent = w + ' ' + (w === 1 ? t('word') : t('words'));
-  const un = state.ai.filter(s => s.unplaced).length;
+  const un = state.show.ai ? state.ai.filter(s => s.unplaced).length : 0;
   const ub = $('#unplacedBtn'); ub.style.display = un ? 'inline-block' : 'none'; ub.textContent = t('unplaced', un);
-  const wt = state.ai.filter(s => s.waiting).length;
+  const wt = state.show.ai ? state.ai.filter(s => s.waiting).length : 0;
   const wb = $('#waiting'); wb.style.display = wt ? 'inline-block' : 'none'; wb.textContent = t('waiting', wt);
   $('#ignN').textContent = state.ignored.length ? '(' + state.ignored.length + ')' : '';
   const rb = $('#rwBtn'); rb.textContent = state.rewrite ? t('finishRw') : t('rewrite'); rb.classList.toggle('on', !!state.rewrite);
@@ -1206,6 +1210,7 @@ function updateMap(){
 }
 function drawMap(){
   if (!mapKey || !mapOcc.length) return;
+  if (!charW) measureChar();
   const cv = $('#mCanvas'), box = cv.parentElement;
   const side = mapSide === 'side' && SA;
   const { lines, cpl } = side ? layoutLines(SA.text, $('#sideText').clientWidth, charW * 15 / 16.5) : layoutLines(ta.value, ta.clientWidth);
@@ -1651,7 +1656,10 @@ $('#newDoc').onclick = () => {
 };
 
 /* theme */
-function applyTheme(){ document.documentElement.dataset.theme = state.theme; }
+function applyTheme(){
+  document.documentElement.dataset.theme = state.theme;
+  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = state.theme === 'dark' ? '#191919' : '#fbfbf9';
+}
 $('#themeBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); persist(); if (mapKey) drawMap(); };
 
 /* download / open */
@@ -1736,6 +1744,10 @@ function toast(s, act){
 restore(); if (narrow()) state.sideOn = false; applyTheme(); syncSettings(); render();
 if (document.fonts) document.fonts.ready.then(() => { charW = 0; autosize(); if (mapKey) drawMap(); });
 ta.focus();
+
+/* installable web app: offline copy of the page */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost'))
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 </script>
 </body>
